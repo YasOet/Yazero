@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="Yazero_Finance.Views.AccountsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:Yazero_Finance.Converters"
+    Title="Konten">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:AccountTypeConverter
+            x:Key="AccountTypeConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="20">
+
+            <Label
+                Text="Konten"
+                FontSize="28"
+                FontAttributes="Bold" />
+
+            <Button
+                Text="Konto hinzufügen"
+                Command="{Binding AddAccountCommand}" />
+
+            <CollectionView
+                ItemsSource="{Binding Accounts}"
+                SelectionMode="Single"
+                SelectedItem="{Binding SelectedAccount}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="16"
+                            Margin="0,0,0,12"
+                            StrokeThickness="1">
+
+                            <VerticalStackLayout Spacing="6">
+
+                                <Label
+                                    Text="{Binding Name}"
+                                    FontSize="20"
+                                    FontAttributes="Bold" />
+
+                                <Label
+                                    Text="{Binding Type, Converter={StaticResource AccountTypeConverter}}"
+                                    FontSize="14" />
+
+                                <Label
+                                    Text="{Binding Balance, StringFormat='{}{0:N2} €'}"
+                                    FontSize="20"
+                                    FontAttributes="Bold" />
+
+                            </VerticalStackLayout>
+
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

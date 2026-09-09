@@ -1,10 +1,17 @@
-﻿namespace Yazero_Finance
+﻿namespace Yazero_Finance;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        Routing.RegisterRoute(
+            "AddAccountPage",
+            typeof(Views.AddAccountPage));
+
+        Routing.RegisterRoute(
+            "AccountDetailsPage",
+            typeof(Views.AccountDetailsPage));
     }
 }

@@ -13,4 +13,14 @@
         ContentTemplate="{DataTemplate views:DashboardPage}"
         Route="DashboardPage" />
 
+    <ShellContent
+        Title="Konten"
+        ContentTemplate="{DataTemplate views:AccountsPage}"
+        Route="AccountsPage" />
+
+    <ShellContent
+        Title="Konto hinzufügen"
+        ContentTemplate="{DataTemplate views:AddAccountPage}"
+        Route="AddAccountPage"
+        IsVisible="False" />
 </Shell>

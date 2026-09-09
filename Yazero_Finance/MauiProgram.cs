@@ -22,10 +22,19 @@ namespace Yazero_Finance
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
-
             builder.Services.AddTransient<DashboardViewModel>();
             builder.Services.AddTransient<DashboardPage>();
+
             builder.Services.AddSingleton<DatabaseService>();
+
+            builder.Services.AddTransient<AccountsPage>();
+            builder.Services.AddTransient<AccountsViewModel>();
+
+            builder.Services.AddTransient<AddAccountPage>();
+            builder.Services.AddTransient<AddAccountViewModel>();
+
+            builder.Services.AddTransient<AccountDetailsPage>();
+            builder.Services.AddTransient<AccountDetailsViewModel>();
 
             return builder.Build();
         }
