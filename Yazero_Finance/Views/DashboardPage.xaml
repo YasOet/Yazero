@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="Yazero_Finance.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="24">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="4">
+
+                <Label
+                    Text="Guten Abend"
+                    FontSize="16" />
+
+                <Label
+                    Text="Willkommen bei Yazero Finance"
+                    FontSize="28"
+                    FontAttributes="Bold" />
+
+            </VerticalStackLayout>
+
+
+            <!-- Gesamtvermögen -->
+            <VerticalStackLayout
+                Padding="20"
+                Spacing="8">
+
+                <Label
+                    Text="Gesamtvermögen"
+                    FontSize="16" />
+
+                <Label
+                    Text="{Binding TotalBalance, StringFormat='{}{0:N2} €'}"
+                    FontSize="32"
+                    FontAttributes="Bold" />
+
+            </VerticalStackLayout>
+
+
+            <!-- Einnahmen und Ausgaben -->
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="16">
+
+                <!-- Einnahmen -->
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Padding="16"
+                    Spacing="6">
+
+                    <Label
+                        Text="Einnahmen"
+                        FontSize="14" />
+
+                    <Label
+                        Text="{Binding MonthlyIncome, StringFormat='{}{0:N2} €'}"
+                        FontSize="22"
+                        FontAttributes="Bold" />
+
+                </VerticalStackLayout>
+
+
+                <!-- Ausgaben -->
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Padding="16"
+                    Spacing="6">
+
+                    <Label
+                        Text="Ausgaben"
+                        FontSize="14" />
+
+                    <Label
+                        Text="{Binding MonthlyExpenses, StringFormat='{}{0:N2} €'}"
+                        FontSize="22"
+                        FontAttributes="Bold" />
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+
+            <!-- Letzte Aktivitäten -->
+            <VerticalStackLayout Spacing="12">
+
+                <Label
+                    Text="Letzte Aktivitäten"
+                    FontSize="22"
+                    FontAttributes="Bold" />
+
+                <Label
+                    Text="Noch keine Transaktionen vorhanden."
+                    FontSize="16" />
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
