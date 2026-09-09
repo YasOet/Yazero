@@ -1,17 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<<<<<<< HEAD
-<<<<<<< HEAD
 
-=======
->>>>>>> 553cbfedeea5f04744454f9dfb9c19b5f7c64cdb
-=======
->>>>>>> 553cbfedeea5f04744454f9dfb9c19b5f7c64cdb
 <Shell
     x:Class="Yazero_Finance.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-<<<<<<< HEAD
-<<<<<<< HEAD
+
     xmlns:views="clr-namespace:Yazero_Finance.Views"
     Title="Yazero Finance">
 
@@ -21,19 +14,3 @@
         Route="DashboardPage" />
 
 </Shell>
-=======
-=======
->>>>>>> 553cbfedeea5f04744454f9dfb9c19b5f7c64cdb
-    xmlns:local="clr-namespace:Yazero_Finance"
-    Title="Yazero_Finance">
-
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
-</Shell>
-<<<<<<< HEAD
->>>>>>> 553cbfedeea5f04744454f9dfb9c19b5f7c64cdb
-=======
->>>>>>> 553cbfedeea5f04744454f9dfb9c19b5f7c64cdb
