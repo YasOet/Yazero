@@ -163,4 +163,13 @@ public class DatabaseService
             .Where(category => category.Id == id)
             .FirstOrDefaultAsync();
     }
+
+    public async Task<int> DeactivateCategoryAsync(Category category)
+    {
+        await InitAsync();
+
+        category.IsActive = false;
+
+        return await database!.UpdateAsync(category);
+    }
 }

@@ -20,7 +20,7 @@
     <ScrollView>
         <Grid
             Padding="24"
-            RowDefinitions="Auto,Auto,Auto,*"
+            RowDefinitions="Auto,Auto,Auto,Auto,*"
             RowSpacing="20">
 
             <Label
@@ -34,15 +34,20 @@
                 Text="Transaktion hinzufügen"
                 Command="{Binding AddTransactionCommand}"/>
 
-            <Picker
+            <Button
                 Grid.Row="2"
+                Text="Kategorien verwalten"
+                Command="{Binding ManageCategoriesCommand}" />
+
+            <Picker
+                Grid.Row="3"
                 Title="Nach Konto filtern"
                 ItemsSource="{Binding Accounts}"
                 SelectedItem="{Binding SelectedAccount}"
                 ItemDisplayBinding="{Binding Name}" />
 
             <CollectionView
-                Grid.Row="3"
+                Grid.Row="4"
                 ItemsSource="{Binding Transactions}"
                 SelectionMode="None">
 

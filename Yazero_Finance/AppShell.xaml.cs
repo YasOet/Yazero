@@ -17,5 +17,9 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(
             "AddTransactionPage",
             typeof(Views.AddTransactionPage));
+
+        Routing.RegisterRoute(
+            "CategoriesPage",
+            typeof(Views.CategoriesPage));
     }
 }

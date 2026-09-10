@@ -86,4 +86,10 @@ public partial class TransactionsViewModel : ObservableObject
     {
         await Shell.Current.GoToAsync("AddTransactionPage");
     }
+
+    [RelayCommand]
+    private async Task ManageCategoriesAsync()
+    {
+        await Shell.Current.GoToAsync("CategoriesPage");
+    }
 }
