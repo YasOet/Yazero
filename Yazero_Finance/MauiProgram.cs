@@ -36,6 +36,13 @@ namespace Yazero_Finance
             builder.Services.AddTransient<AccountDetailsPage>();
             builder.Services.AddTransient<AccountDetailsViewModel>();
 
+            builder.Services.AddTransient<TransactionsPage>();
+            builder.Services.AddTransient<TransactionsViewModel>();
+
+            builder.Services.AddTransient<AddTransactionPage>();
+            builder.Services.AddTransient<AddTransactionViewModel>();
+
+
             return builder.Build();
         }
     }

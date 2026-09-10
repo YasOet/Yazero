@@ -19,6 +19,9 @@ public class DatabaseService
         database = new SQLiteAsyncConnection(databasePath);
 
         await database.CreateTableAsync<Account>();
+        await database.CreateTableAsync<Transaction>();
+        await database.CreateTableAsync<Category>();
+        await SeedCategoriesAsync();
     }
 
     public async Task<List<Account>> GetAccountsAsync()
@@ -52,5 +55,112 @@ public class DatabaseService
         await InitAsync();
 
         return await database!.DeleteAsync(account);
+    }
+
+    public async Task<List<Transaction>> GetTransactionsAsync()
+    {
+        await InitAsync();
+
+        return await database!
+            .Table<Transaction>()
+            .OrderByDescending(transaction => transaction.Date)
+            .ToListAsync();
+    }
+
+    public async Task<int> SaveTransactionAsync(Transaction transaction)
+    {
+        await InitAsync();
+
+        return await database!.InsertOrReplaceAsync(transaction);
+    }
+
+    public async Task<int> ApplyTransactionAsync(Transaction transaction)
+    {
+        await InitAsync();
+
+        if (transaction.IsAppliedToAccount)
+            return 0;
+
+        var account = await GetAccountAsync(transaction.AccountId);
+
+        if (account is null)
+            return 0;
+
+        if (transaction.Type == TransactionType.Income)
+        {
+            account.Balance += transaction.Amount;
+        }
+        else if (transaction.Type == TransactionType.Expense)
+        {
+            account.Balance -= transaction.Amount;
+        }
+
+        await database!.UpdateAsync(account);
+
+        transaction.IsAppliedToAccount = true;
+
+        return await database.UpdateAsync(transaction);
+    }
+    public async Task<List<Category>> GetCategoriesAsync()
+    {
+        await InitAsync();
+
+        return await database!
+            .Table<Category>()
+            .Where(category => category.IsActive)
+            .OrderBy(category => category.Name)
+            .ToListAsync();
+    }
+    public async Task<int> SaveCategoryAsync(Category category)
+    {
+        await InitAsync();
+
+        return await database!.InsertOrReplaceAsync(category);
+    }
+
+    private async Task SeedCategoriesAsync()
+    {
+        var existingCategories = await database!
+            .Table<Category>()
+            .ToListAsync();
+
+        if (existingCategories.Count > 0)
+            return;
+
+        var defaultCategories = new Dictionary<string, TransactionType>
+        {
+            ["Gehalt"] = TransactionType.Income,
+            ["Lebensmittel"] = TransactionType.Expense,
+            ["Wohnen"] = TransactionType.Expense,
+            ["Transport"] = TransactionType.Expense,
+            ["Freizeit"] = TransactionType.Expense,
+            ["Shopping"] = TransactionType.Expense,
+            ["Abonnements"] = TransactionType.Expense,
+            ["Versicherungen"] = TransactionType.Expense,
+            ["Gesundheit"] = TransactionType.Expense,
+            ["Reisen"] = TransactionType.Expense,
+            ["Bildung"] = TransactionType.Expense,
+            ["Sonstiges"] = TransactionType.Expense
+        };
+
+        foreach (var category in defaultCategories)
+        {
+            await database.InsertAsync(new Category
+            {
+                Id = Guid.NewGuid(),
+                Name = category.Key,
+                Type = category.Value
+            });
+        }
+    }
+
+    public async Task<Category?> GetCategoryAsync(Guid id)
+    {
+        await InitAsync();
+
+        return await database!
+            .Table<Category>()
+            .Where(category => category.Id == id)
+            .FirstOrDefaultAsync();
     }
 }

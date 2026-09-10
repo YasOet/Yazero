@@ -23,4 +23,9 @@
         ContentTemplate="{DataTemplate views:AddAccountPage}"
         Route="AddAccountPage"
         IsVisible="False" />
+    
+    <ShellContent
+        Title="Transaktionen"
+        ContentTemplate="{DataTemplate views:TransactionsPage}"
+        Route="TransactionsPage" />
 </Shell>

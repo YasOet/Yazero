@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="Yazero_Finance.Views.TransactionsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:Yazero_Finance.Converters"
+    Title="Transaktionen">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:TransactionAmountColorConverter
+            x:Key="TransactionAmountColorConverter" />
+
+            <converters:TransactionTypeConverter
+            x:Key="TransactionTypeConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <Grid
+            Padding="24"
+            RowDefinitions="Auto,Auto,Auto,*"
+            RowSpacing="20">
+
+            <Label
+                Grid.Row="0"
+                Text="Transaktionen"
+                FontSize="28"
+                FontAttributes="Bold"/>
+
+            <Button
+                Grid.Row="1"
+                Text="Transaktion hinzufügen"
+                Command="{Binding AddTransactionCommand}"/>
+
+            <Picker
+                Grid.Row="2"
+                Title="Nach Konto filtern"
+                ItemsSource="{Binding Accounts}"
+                SelectedItem="{Binding SelectedAccount}"
+                ItemDisplayBinding="{Binding Name}" />
+
+            <CollectionView
+                Grid.Row="3"
+                ItemsSource="{Binding Transactions}"
+                SelectionMode="None">
+
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout
+                        Padding="20"
+                        Spacing="8"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+
+                        <Label
+                            Text="Noch keine Transaktionen"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="Füge deine erste Einnahme oder Ausgabe hinzu."
+                            FontSize="14"
+                            HorizontalTextAlignment="Center" />
+
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border
+                            Padding="16"
+                            Margin="0,0,0,12"
+                            StrokeThickness="1">
+
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                RowDefinitions="Auto,Auto,Auto,Auto"
+                                ColumnSpacing="16"
+                                RowSpacing="4">
+
+                                <Label
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Text="{Binding Title}"
+                                    FontSize="18"
+                                    FontAttributes="Bold" />
+
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Text="{Binding Category, StringFormat='Kategorie: {0}'}"
+                                    FontSize="14" />
+
+                                <Label
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
+                                    FontSize="13" />
+
+                                <Label
+                                    Grid.Row="3"
+                                    Grid.Column="0"
+                                    Text="{Binding AccountName, StringFormat='Konto: {0}'}"
+                                    FontSize="13" />
+
+                                <Label
+                                    Grid.Row="0"
+                                    Grid.RowSpan="4"
+                                    Grid.Column="1"
+                                    Text="{Binding DisplayAmount}"
+                                    TextColor="{Binding Type, Converter={StaticResource TransactionAmountColorConverter}}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    VerticalOptions="Center" />
+
+                            </Grid>
+
+                        </Border>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

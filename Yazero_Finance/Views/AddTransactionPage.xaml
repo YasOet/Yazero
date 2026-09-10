@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="Yazero_Finance.Views.AddTransactionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:Yazero_Finance.Converters"
+    Title="Transaktion hinzufügen">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:TransactionTypeConverter
+            x:Key="TransactionTypeConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="20">
+
+            <Label
+                Text="Neue Transaktion"
+                FontSize="28"
+                FontAttributes="Bold" />
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label
+                    Text="Titel"
+                    FontSize="16" />
+
+                <Entry
+                    Placeholder="z. B. REWE oder Gehalt"
+                    Text="{Binding Title}" />
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label
+                    Text="Konto"
+                    FontSize="16" />
+
+                <Picker
+                    Title="Konto auswählen"
+                    ItemsSource="{Binding Accounts}"
+                    SelectedItem="{Binding SelectedAccount}"
+                    ItemDisplayBinding="{Binding Name}" />
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label
+                    Text="Typ"
+                    FontSize="16" />
+
+                <Picker
+                    Title="Einnahme oder Ausgabe"
+                    ItemsSource="{Binding TransactionTypes}"
+                    SelectedItem="{Binding SelectedTransactionType}"
+                    ItemDisplayBinding="{Binding ., Converter={StaticResource TransactionTypeConverter}}" />
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label
+                    Text="Betrag"
+                    FontSize="16" />
+
+                <Entry
+                    Placeholder="0,00"
+                    Keyboard="Numeric"
+                    Text="{Binding Amount}" />
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Kategorie" FontSize="16" />
+                <Picker
+                    Title="Kategorie auswählen"
+                    ItemsSource="{Binding Categories}"
+                    SelectedItem="{Binding SelectedCategory}"
+                    ItemDisplayBinding="{Binding Name}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label
+                    Text="Notiz (optional)"
+                    FontSize="16" />
+
+                <Editor
+                    Placeholder="Optionale Notiz"
+                    Text="{Binding Note}"
+                    AutoSize="TextChanges" />
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label
+                    Text="Datum"
+                    FontSize="16" />
+
+                <DatePicker
+                    Date="{Binding Date}" />
+
+            </VerticalStackLayout>
+
+            <Button
+                Text="Transaktion speichern"
+                Command="{Binding SaveCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
