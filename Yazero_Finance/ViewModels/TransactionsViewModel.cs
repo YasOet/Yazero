@@ -95,7 +95,7 @@ public partial class TransactionsViewModel : ObservableObject
     [RelayCommand]
     private async Task DeleteTransactionAsync(Transaction transaction)
     {
-        var shouldDelete = await Shell.Current.DisplayAlert(
+        var shouldDelete = await Shell.Current.DisplayAlertAsync(
             "Transaktion löschen",
             $"Möchtest du „{transaction.Title}“ wirklich löschen?",
             "Löschen",

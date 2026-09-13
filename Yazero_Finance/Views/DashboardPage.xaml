@@ -34,6 +34,33 @@
 
             </VerticalStackLayout>
 
+            <VerticalStackLayout Spacing="8">
+                <Label
+                    Text="Ausgabenzeitraum"
+                    FontSize="16"
+                    FontAttributes="Bold" />
+
+                <Picker
+                    Title="Zeitraum auswählen"
+                    ItemsSource="{Binding TimeRanges}"
+                    SelectedItem="{Binding SelectedTimeRange}"
+                    ItemDisplayBinding="{Binding ., Converter={StaticResource DashboardTimeRangeConverter}}" />
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Ausgaben im Zeitverlauf"
+                        FontSize="22"
+                        FontAttributes="Bold" />
+
+                    <lvc:CartesianChart
+                        Series="{Binding ExpenseSeries}"
+                        XAxes="{Binding ExpenseXAxes}"
+                        HeightRequest="250" />
+
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
 
             <!-- Gesamtvermögen -->
             <VerticalStackLayout
@@ -42,14 +69,24 @@
 
                 <Label
                     Text="Gesamtvermögen"
+                    HorizontalTextAlignment="Center"
                     FontSize="16" />
 
                 <Label
                     Text="{Binding TotalBalance, StringFormat='{}{0:N2} €'}"
                     FontSize="32"
+                    HorizontalTextAlignment="Center"
                     FontAttributes="Bold" />
 
             </VerticalStackLayout>
+
+            <!-- 
+                Transaktions Serie einfügen ->
+                    Nächste Zahlung Topic, Betrag, Konto
+                Chart nach Konten Anpassen.
+                App Erinnerung das eine Zahlung bald anliegt. In den Einstellung dann einstellen wieviele Tage davor gewarnt werden soll.
+                Chart so einstellen das wenn eine Transaktion passiert, das dass kontenkapital runter geht und aktulisiert im chart nochmal ausgegeben wird damit man sehen kann das das Konto aufjedenfall noch Geld hat und wann es kein Geld mehr hat.
+            -->
             
 
             <!-- Einnahmen und Ausgaben -->
@@ -93,32 +130,6 @@
                 </VerticalStackLayout>
 
             </Grid>
-            
-            <VerticalStackLayout Spacing="8">
-                <Label
-                    Text="Ausgabenzeitraum"
-                    FontSize="16"
-                    FontAttributes="Bold" />
-
-                <Picker
-                    Title="Zeitraum auswählen"
-                    ItemsSource="{Binding TimeRanges}"
-                    SelectedItem="{Binding SelectedTimeRange}"
-                    ItemDisplayBinding="{Binding ., Converter={StaticResource DashboardTimeRangeConverter}}" />
-
-                <VerticalStackLayout Spacing="12">
-
-                    <Label
-                        Text="Ausgaben im Zeitverlauf"
-                        FontSize="22"
-                        FontAttributes="Bold" />
-
-                    <lvc:CartesianChart
-                        Series="{Binding ExpenseSeries}"
-                        HeightRequest="250" />
-
-                </VerticalStackLayout>
-            </VerticalStackLayout>
 
             <!-- Letzte Aktivitäten -->
             <VerticalStackLayout Spacing="12">

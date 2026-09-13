@@ -4,6 +4,7 @@ using Yazero_Finance.Services;
 using Yazero_Finance.ViewModels;
 using Yazero_Finance.Views;
 using LiveChartsCore.SkiaSharpView.Maui;
+using SkiaSharp.Views.Maui.Controls.Hosting;
 
 namespace Yazero_Finance
 {
@@ -15,6 +16,7 @@ namespace Yazero_Finance
             builder
                 .UseMauiApp<App>()
                 .UseLiveCharts()
+                .UseSkiaSharp()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

@@ -53,7 +53,7 @@ public partial class AccountDetailsViewModel : ObservableObject, IQueryAttributa
 
         if (string.IsNullOrWhiteSpace(Name))
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Fehler",
                 "Bitte gib einen Kontonamen ein.",
                 "OK");
@@ -76,7 +76,7 @@ public partial class AccountDetailsViewModel : ObservableObject, IQueryAttributa
         if (Account is null)
             return;
 
-        bool confirmed = await Shell.Current.DisplayAlert(
+        bool confirmed = await Shell.Current.DisplayAlertAsync(
             "Konto löschen",
             $"Möchtest du das Konto „{Account.Name}“ wirklich löschen?",
             "Löschen",

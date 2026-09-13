@@ -32,7 +32,7 @@ public partial class AddAccountViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(Name))
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Fehler",
                 "Bitte gib einen Kontonamen ein.",
                 "OK");

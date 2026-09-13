@@ -73,7 +73,7 @@ public partial class AddTransactionViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(Title))
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Fehler",
                 "Bitte gib einen Titel für die Transaktion ein.",
                 "OK");
@@ -83,7 +83,7 @@ public partial class AddTransactionViewModel : ObservableObject
 
         if (SelectedAccount is null)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Fehler",
                 "Bitte wähle ein Konto aus.",
                 "OK");
@@ -93,7 +93,7 @@ public partial class AddTransactionViewModel : ObservableObject
 
         if (Amount <= 0)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Fehler",
                 "Der Betrag muss größer als 0 sein.",
                 "OK");
@@ -103,7 +103,7 @@ public partial class AddTransactionViewModel : ObservableObject
 
         if (SelectedCategory is null)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Fehler",
                 "Bitte wähle eine Kategorie aus.",
                 "OK");
@@ -118,7 +118,7 @@ public partial class AddTransactionViewModel : ObservableObject
 
             if (existingTransaction is null)
             {
-                await Shell.Current.DisplayAlert(
+                await Shell.Current.DisplayAlertAsync(
                     "Fehler",
                     "Die zu bearbeitende Transaktion wurde nicht gefunden.",
                     "OK");

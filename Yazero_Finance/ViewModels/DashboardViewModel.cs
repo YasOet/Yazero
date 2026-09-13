@@ -33,12 +33,18 @@ public partial class DashboardViewModel : ObservableObject
     public Dictionary<DateTime, decimal> ExpenseChartData { get; private set; } = new();
 
     public ISeries[] ExpenseSeries { get; private set; } = Array.Empty<ISeries>();
-
     public Axis[] ExpenseYAxes { get; } =
     [
         new Axis
         {
             Labeler = value => $"{value:N0} €"
+        }
+    ];
+    public Axis[] ExpenseXAxes { get; private set; } =
+    [
+        new Axis
+        {
+            Labels = Array.Empty<string>()
         }
     ];
 
@@ -74,8 +80,65 @@ public partial class DashboardViewModel : ObservableObject
             .Sum(transaction => transaction.Amount);
 
         var expenses = GetExpensesForSelectedRange(transactions);
+        var income = GetIncomeForSelectedRange(transactions);
 
         ExpenseChartData = GroupExpensesByPeriod(expenses);
+
+        var incomeChartData = GroupExpensesByPeriod(income);
+
+        var chartPeriods = GetChartPeriods(ExpenseChartData, incomeChartData);
+
+        ExpenseSeries =
+        [
+            new LineSeries<decimal>
+            {
+                Values = chartPeriods
+                    .Select(period =>
+                        ExpenseChartData.TryGetValue(
+                            period,
+                            out var expense)
+                                ? expense
+                                : 0)
+                    .ToArray(),
+
+                Name = "Ausgaben"
+            },
+
+            new LineSeries<decimal>
+            {
+                Values = chartPeriods
+                    .Select(period =>
+                        incomeChartData.TryGetValue(
+                            period,
+                            out var incomeValue)
+                                ? incomeValue
+                                : 0)
+                    .ToArray(),
+
+                Name = "Einnahmen"
+            }
+        ];
+
+        ExpenseXAxes =
+        [
+            new Axis
+            {
+                Labels = chartPeriods
+                    .Select(date => SelectedTimeRange switch
+                    {
+                        DashboardTimeRange.OneWeek => date.ToString("dd.MM"),
+                        DashboardTimeRange.OneMonth => date.ToString("dd.MM"),
+                        DashboardTimeRange.ThreeMonths => date.ToString("dd.MM"),
+                        DashboardTimeRange.TwelveMonths => date.ToString("MMM yy"),
+                        _ => date.ToString("dd.MM")
+                    })
+                    .ToArray()
+            }
+        ];
+
+        OnPropertyChanged(nameof(ExpenseChartData));
+        OnPropertyChanged(nameof(ExpenseSeries));
+        OnPropertyChanged(nameof(ExpenseXAxes));
 
         RecentTransactions.Clear();
 
@@ -111,20 +174,67 @@ public partial class DashboardViewModel : ObservableObject
         var transactions = await databaseService.GetTransactionsAsync();
 
         var expenses = GetExpensesForSelectedRange(transactions);
+        var income = GetIncomeForSelectedRange(transactions);
 
         ExpenseChartData = GroupExpensesByPeriod(expenses);
 
-        ExpenseSeries = new ISeries[]
+        var incomeChartData = GroupExpensesByPeriod(income);
+
+        var chartPeriods = GetChartPeriods(
+            ExpenseChartData,
+            incomeChartData);
+
+        ExpenseSeries =
+        [
+            new LineSeries<decimal>
         {
+            Values = chartPeriods
+                .Select(period =>
+                    ExpenseChartData.TryGetValue(
+                        period,
+                        out var expense)
+                            ? expense
+                            : 0)
+                .ToArray(),
+
+            Name = "Ausgaben"
+        },
+
         new LineSeries<decimal>
         {
-            Values = ExpenseChartData.Values.ToArray(),
-            Name = "Ausgaben"
+            Values = chartPeriods
+                .Select(period =>
+                    incomeChartData.TryGetValue(
+                        period,
+                        out var incomeValue)
+                            ? incomeValue
+                            : 0)
+                .ToArray(),
+
+            Name = "Einnahmen"
         }
-        };
+        ];
+
+        ExpenseXAxes =
+        [
+            new Axis
+        {
+            Labels = chartPeriods
+                .Select(date => SelectedTimeRange switch
+                {
+                    DashboardTimeRange.OneWeek => date.ToString("dd.MM"),
+                    DashboardTimeRange.OneMonth => date.ToString("dd.MM"),
+                    DashboardTimeRange.ThreeMonths => date.ToString("dd.MM"),
+                    DashboardTimeRange.TwelveMonths => date.ToString("MMM yy"),
+                    _ => date.ToString("dd.MM")
+                })
+                .ToArray()
+        }
+        ];
 
         OnPropertyChanged(nameof(ExpenseChartData));
         OnPropertyChanged(nameof(ExpenseSeries));
+        OnPropertyChanged(nameof(ExpenseXAxes));
     }
 
     private List<Transaction> GetExpensesForSelectedRange(
@@ -192,5 +302,31 @@ public partial class DashboardViewModel : ObservableObject
             .ToDictionary(
                 entry => entry.Key,
                 entry => entry.Value);
+    }
+
+    private List<DateTime> GetChartPeriods(
+    Dictionary<DateTime, decimal> expenses,
+    Dictionary<DateTime, decimal> income)
+    {
+        return expenses.Keys
+            .Concat(income.Keys)
+            .Distinct()
+            .OrderBy(date => date)
+            .ToList();
+    }
+
+    private List<Transaction> GetIncomeForSelectedRange(
+    List<Transaction> transactions)
+    {
+        var startDate = GetStartDate();
+        var endDate = DateTime.Today;
+
+        return transactions
+            .Where(transaction =>
+                transaction.Type == TransactionType.Income &&
+                transaction.Date.Date >= startDate.Date &&
+                transaction.Date.Date <= endDate.Date)
+            .OrderBy(transaction => transaction.Date)
+            .ToList();
     }
 }

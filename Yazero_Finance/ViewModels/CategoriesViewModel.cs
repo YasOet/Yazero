@@ -48,7 +48,7 @@ public partial class CategoriesViewModel : ObservableObject
 
         if (existingCategory is not null)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Kategorie bereits vorhanden",
                 $"Die Kategorie „{normalizedName}“ existiert bereits.",
                 "OK");
@@ -56,7 +56,7 @@ public partial class CategoriesViewModel : ObservableObject
             return;
         }
 
-        var categoryType = await Shell.Current.DisplayActionSheet(
+        var categoryType = await Shell.Current.DisplayActionSheetAsync(
             "Kategorie-Typ auswählen",
             "Abbrechen",
             null,
@@ -102,7 +102,7 @@ public partial class CategoriesViewModel : ObservableObject
 
         if (existingCategory is not null)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Kategorie bereits vorhanden",
                 $"Die Kategorie „{normalizedName}“ existiert bereits.",
                 "OK");
@@ -110,7 +110,7 @@ public partial class CategoriesViewModel : ObservableObject
             return;
         }
 
-        var categoryType = await Shell.Current.DisplayActionSheet(
+        var categoryType = await Shell.Current.DisplayActionSheetAsync(
             "Kategorie-Typ auswählen",
             "Abbrechen",
             null,
@@ -134,7 +134,7 @@ public partial class CategoriesViewModel : ObservableObject
     [RelayCommand]
     private async Task DeactivateCategoryAsync(Category category)
     {
-        var shouldDeactivate = await Shell.Current.DisplayAlert(
+        var shouldDeactivate = await Shell.Current.DisplayAlertAsync(
             "Kategorie deaktivieren",
             $"Möchtest du die Kategorie „{category.Name}“ wirklich deaktivieren?",
             "Deaktivieren",
