@@ -34,6 +34,20 @@ public partial class AddTransactionViewModel : ObservableObject
     public ObservableCollection<Account> Accounts { get; } = new();
     public ObservableCollection<Category> Categories { get; } = new();
 
+    private Guid? editingTransactionId;
+
+    public bool IsEditing => editingTransactionId.HasValue;
+
+    public string PageTitle =>
+    IsEditing
+        ? "Transaktion bearbeiten"
+        : "Transaktion hinzufügen";
+
+    public string SaveButtonText =>
+    IsEditing
+        ? "Änderungen speichern"
+        : "Transaktion hinzufügen";
+
     public ObservableCollection<TransactionType> TransactionTypes { get; } = new(
         Enum.GetValues<TransactionType>());
 
@@ -87,22 +101,65 @@ public partial class AddTransactionViewModel : ObservableObject
             return;
         }
 
-        var transaction = new Transaction
+        if (SelectedCategory is null)
         {
-            Id = Guid.NewGuid(),
-            AccountId = SelectedAccount.Id,
-            Title = Title.Trim(),
-            Amount = Amount,
-            Type = SelectedTransactionType,
-            Category = SelectedCategory?.Name,
-            Note = string.IsNullOrWhiteSpace(Note)
-                ? null
-                : Note.Trim(),
-            Date = Date
-        };
+            await Shell.Current.DisplayAlert(
+                "Fehler",
+                "Bitte wähle eine Kategorie aus.",
+                "OK");
 
-        await databaseService.SaveTransactionAsync(transaction);
-        await databaseService.ApplyTransactionAsync(transaction);
+            return;
+        }
+
+        if (editingTransactionId.HasValue)
+        {
+            var existingTransaction = await databaseService
+                .GetTransactionAsync(editingTransactionId.Value);
+
+            if (existingTransaction is null)
+            {
+                await Shell.Current.DisplayAlert(
+                    "Fehler",
+                    "Die zu bearbeitende Transaktion wurde nicht gefunden.",
+                    "OK");
+
+                return;
+            }
+
+            await databaseService.RevertTransactionAsync(existingTransaction);
+
+            existingTransaction.AccountId = SelectedAccount.Id;
+            existingTransaction.Title = Title.Trim();
+            existingTransaction.Amount = Amount;
+            existingTransaction.Type = SelectedTransactionType;
+            existingTransaction.Category = SelectedCategory.Name;
+            existingTransaction.Note = string.IsNullOrWhiteSpace(Note)
+                ? null
+                : Note.Trim();
+            existingTransaction.Date = Date;
+
+            await databaseService.SaveTransactionAsync(existingTransaction);
+            await databaseService.ApplyTransactionAsync(existingTransaction);
+        }
+        else
+        {
+            var transaction = new Transaction
+            {
+                Id = Guid.NewGuid(),
+                AccountId = SelectedAccount.Id,
+                Title = Title.Trim(),
+                Amount = Amount,
+                Type = SelectedTransactionType,
+                Category = SelectedCategory.Name,
+                Note = string.IsNullOrWhiteSpace(Note)
+                    ? null
+                    : Note.Trim(),
+                Date = Date
+            };
+
+            await databaseService.SaveTransactionAsync(transaction);
+            await databaseService.ApplyTransactionAsync(transaction);
+        }
 
         await Shell.Current.GoToAsync("..");
     }
@@ -120,6 +177,36 @@ public partial class AddTransactionViewModel : ObservableObject
         }
 
         SelectedCategory = Categories.FirstOrDefault();
+    }
+    public async Task LoadTransactionAsync(Guid transactionId)
+    {
+        await LoadAccountsAsync();
+
+        var transaction = await databaseService.GetTransactionAsync(transactionId);
+
+        if (transaction is null)
+            return;
+
+        editingTransactionId = transaction.Id;
+
+        OnPropertyChanged(nameof(IsEditing));
+        OnPropertyChanged(nameof(PageTitle));
+        OnPropertyChanged(nameof(SaveButtonText));
+
+        Title = transaction.Title;
+        Amount = transaction.Amount;
+        SelectedTransactionType = transaction.Type;
+        Note = transaction.Note;
+        Date = transaction.Date;
+
+        SelectedAccount = Accounts
+            .FirstOrDefault(account => account.Id == transaction.AccountId);
+
+        await LoadCategoriesAsync();
+
+        SelectedCategory = Categories
+            .FirstOrDefault(category =>
+                category.Name == transaction.Category);
     }
     partial void OnSelectedTransactionTypeChanged(TransactionType value)
     {

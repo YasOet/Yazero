@@ -82,7 +82,7 @@
                             StrokeThickness="1">
 
                             <Grid
-                                ColumnDefinitions="*,Auto"
+                                ColumnDefinitions="*,Auto,Auto,Auto"
                                 RowDefinitions="Auto,Auto,Auto,Auto"
                                 ColumnSpacing="16"
                                 RowSpacing="4">
@@ -121,6 +121,20 @@
                                     FontSize="18"
                                     FontAttributes="Bold"
                                     VerticalOptions="Center" />
+                                <Button
+                                    Grid.Row="0"
+                                    Grid.RowSpan="4"
+                                    Grid.Column="2"
+                                    Text="Bearbeiten"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditTransactionCommand}"
+                                    CommandParameter="{Binding}" />
+                                <Button
+                                    Grid.Row="0"
+                                    Grid.RowSpan="4"
+                                    Grid.Column="3"
+                                    Text="Löschen"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteTransactionCommand}"
+                                    CommandParameter="{Binding}" />
 
                             </Grid>
 

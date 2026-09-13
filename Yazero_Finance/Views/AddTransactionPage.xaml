@@ -5,7 +5,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:converters="clr-namespace:Yazero_Finance.Converters"
-    Title="Transaktion hinzufügen">
+    Title="{Binding PageTitle}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
@@ -18,11 +18,6 @@
         <VerticalStackLayout
             Padding="24"
             Spacing="20">
-
-            <Label
-                Text="Neue Transaktion"
-                FontSize="28"
-                FontAttributes="Bold" />
 
             <VerticalStackLayout Spacing="8">
 
@@ -111,7 +106,7 @@
             </VerticalStackLayout>
 
             <Button
-                Text="Transaktion speichern"
+                Text="{Binding SaveButtonText}"
                 Command="{Binding SaveCommand}" />
 
         </VerticalStackLayout>

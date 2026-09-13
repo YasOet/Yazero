@@ -92,4 +92,32 @@ public partial class TransactionsViewModel : ObservableObject
     {
         await Shell.Current.GoToAsync("CategoriesPage");
     }
+    [RelayCommand]
+    private async Task DeleteTransactionAsync(Transaction transaction)
+    {
+        var shouldDelete = await Shell.Current.DisplayAlert(
+            "Transaktion löschen",
+            $"Möchtest du „{transaction.Title}“ wirklich löschen?",
+            "Löschen",
+            "Abbrechen");
+
+        if (!shouldDelete)
+            return;
+
+        await databaseService.RevertTransactionAsync(transaction);
+
+        await databaseService.DeleteTransactionAsync(transaction);
+
+        await LoadTransactionsAsync();
+    }
+    [RelayCommand]
+    private async Task EditTransactionAsync(Transaction transaction)
+    {
+        await Shell.Current.GoToAsync(
+            "AddTransactionPage",
+            new Dictionary<string, object>
+            {
+                ["transactionId"] = transaction.Id
+            });
+    }
 }

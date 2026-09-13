@@ -4,7 +4,16 @@
     x:Class="Yazero_Finance.Views.DashboardPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:Yazero_Finance.Converters"
+    xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
     Title="{Binding Title}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:DashboardTimeRangeConverter
+            x:Key="DashboardTimeRangeConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
     <ScrollView>
         <VerticalStackLayout
@@ -84,20 +93,98 @@
                 </VerticalStackLayout>
 
             </Grid>
+            
+            <VerticalStackLayout Spacing="8">
+                <Label
+                    Text="Ausgabenzeitraum"
+                    FontSize="16"
+                    FontAttributes="Bold" />
 
+                <Picker
+                    Title="Zeitraum auswählen"
+                    ItemsSource="{Binding TimeRanges}"
+                    SelectedItem="{Binding SelectedTimeRange}"
+                    ItemDisplayBinding="{Binding ., Converter={StaticResource DashboardTimeRangeConverter}}" />
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Ausgaben im Zeitverlauf"
+                        FontSize="22"
+                        FontAttributes="Bold" />
+
+                    <lvc:CartesianChart
+                        Series="{Binding ExpenseSeries}"
+                        HeightRequest="250" />
+
+                </VerticalStackLayout>
+            </VerticalStackLayout>
 
             <!-- Letzte Aktivitäten -->
             <VerticalStackLayout Spacing="12">
-
                 <Label
-                    Text="Letzte Aktivitäten"
+                    Text="Letzte Transaktionen"
                     FontSize="22"
                     FontAttributes="Bold" />
 
-                <Label
-                    Text="Noch keine Transaktionen vorhanden."
-                    FontSize="16" />
+                <CollectionView
+                    ItemsSource="{Binding RecentTransactions}"
+                    SelectionMode="None">
 
+                    <CollectionView.EmptyView>
+                        <Label
+                            Text="Noch keine Transaktionen vorhanden."
+                            FontSize="16" />
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Padding="16"
+                                Margin="0,0,0,10"
+                                StrokeThickness="1">
+
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    RowDefinitions="Auto,Auto,Auto"
+                                    ColumnSpacing="16"
+                                    RowSpacing="4">
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        Text="{Binding Title}"
+                                        FontSize="17"
+                                        FontAttributes="Bold" />
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Text="{Binding AccountName, StringFormat='Konto: {0}'}"
+                                        FontSize="13" />
+
+                                    <Label
+                                        Grid.Row="2"
+                                        Grid.Column="0"
+                                        Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
+                                        FontSize="13" />
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.RowSpan="3"
+                                        Grid.Column="1"
+                                        Text="{Binding DisplayAmount}"
+                                        FontSize="17"
+                                        FontAttributes="Bold"
+                                        VerticalOptions="Center" />
+
+                                </Grid>
+
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
             </VerticalStackLayout>
 
         </VerticalStackLayout>

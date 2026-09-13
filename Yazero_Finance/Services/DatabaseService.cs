@@ -67,6 +67,16 @@ public class DatabaseService
             .ToListAsync();
     }
 
+    public async Task<Transaction?> GetTransactionAsync(Guid id)
+    {
+        await InitAsync();
+
+        return await database!
+            .Table<Transaction>()
+            .Where(transaction => transaction.Id == id)
+            .FirstOrDefaultAsync();
+    }
+
     public async Task<int> SaveTransactionAsync(Transaction transaction)
     {
         await InitAsync();
@@ -100,6 +110,39 @@ public class DatabaseService
         transaction.IsAppliedToAccount = true;
 
         return await database.UpdateAsync(transaction);
+    }
+    public async Task<int> RevertTransactionAsync(Transaction transaction)
+    {
+        await InitAsync();
+
+        if (!transaction.IsAppliedToAccount)
+            return 0;
+
+        var account = await GetAccountAsync(transaction.AccountId);
+
+        if (account is null)
+            return 0;
+
+        if (transaction.Type == TransactionType.Income)
+        {
+            account.Balance -= transaction.Amount;
+        }
+        else if (transaction.Type == TransactionType.Expense)
+        {
+            account.Balance += transaction.Amount;
+        }
+
+        await database!.UpdateAsync(account);
+
+        transaction.IsAppliedToAccount = false;
+
+        return await database.UpdateAsync(transaction);
+    }
+    public async Task<int> DeleteTransactionAsync(Transaction transaction)
+    {
+        await InitAsync();
+
+        return await database!.DeleteAsync(transaction);
     }
     public async Task<List<Category>> GetCategoriesAsync()
     {
