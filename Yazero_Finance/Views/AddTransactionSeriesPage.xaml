@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="Yazero_Finance.Views.AddTransactionSeriesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Transaktionsserie">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="16">
+
+            <Label
+                Text="Neue Transaktionsserie"
+                FontSize="26"
+                FontAttributes="Bold" />
+
+            <!-- Titel -->
+
+            <Entry
+                Placeholder="Titel"
+                Text="{Binding Title}" />
+
+
+            <!-- Konto -->
+
+            <Picker
+                Title="Konto auswählen"
+                ItemsSource="{Binding Accounts}"
+                SelectedItem="{Binding SelectedAccount}"
+                ItemDisplayBinding="{Binding Name}" />
+
+
+            <!-- Transaktionstyp -->
+
+            <Picker
+                Title="Einnahme oder Ausgabe"
+                ItemsSource="{Binding TransactionTypes}"
+                SelectedItem="{Binding SelectedTransactionType}" />
+
+
+            <!-- Betrag -->
+
+            <Entry
+                Placeholder="Betrag"
+                Text="{Binding Amount}"
+                Keyboard="Numeric" />
+
+
+            <!-- Kategorie -->
+
+            <Picker
+                Title="Kategorie auswählen"
+                ItemsSource="{Binding Categories}"
+                SelectedItem="{Binding SelectedCategory}"
+                ItemDisplayBinding="{Binding Name}" />
+
+
+            <!-- Notiz -->
+
+            <Entry
+                Placeholder="Notiz (optional)"
+                Text="{Binding Note}" />
+
+
+            <!-- Startdatum -->
+
+            <DatePicker
+                Date="{Binding StartDate}" />
+
+            <!-- Enddatum -->
+
+            <HorizontalStackLayout Spacing="10">
+
+                <Switch
+                    IsToggled="{Binding HasEndDate}" />
+
+                <Label
+                    Text="Enddatum festlegen"
+                    VerticalOptions="Center" />
+
+            </HorizontalStackLayout>
+
+            <DatePicker
+                Date="{Binding EndDate}"
+                IsVisible="{Binding HasEndDate}" />
+
+
+            <!-- Wiederholung -->
+
+            <Picker
+                Title="Wiederholung"
+                ItemsSource="{Binding Intervals}"
+                SelectedItem="{Binding SelectedInterval}" />
+
+            <Button
+                Text="Transaktionsserie speichern"
+                Command="{Binding SaveCommand}" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

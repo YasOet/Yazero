@@ -56,6 +56,7 @@
                     <lvc:CartesianChart
                         Series="{Binding ExpenseSeries}"
                         XAxes="{Binding ExpenseXAxes}"
+                        YAxes="{Binding ExpenseYAxes}"
                         HeightRequest="250" />
 
                 </VerticalStackLayout>

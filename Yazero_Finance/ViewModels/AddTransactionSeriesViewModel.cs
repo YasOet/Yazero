@@ -1,0 +1,174 @@
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Collections.ObjectModel;
+using Yazero_Finance.Models;
+using Yazero_Finance.Services;
+
+namespace Yazero_Finance.ViewModels;
+
+public partial class AddTransactionSeriesViewModel : ObservableObject
+{
+    private readonly DatabaseService databaseService;
+
+    [ObservableProperty]
+    private string title = string.Empty;
+
+    [ObservableProperty]
+    private Account? selectedAccount;
+
+    [ObservableProperty]
+    private TransactionType selectedTransactionType =
+        TransactionType.Expense;
+
+    [ObservableProperty]
+    private decimal amount;
+
+    [ObservableProperty]
+    private Category? selectedCategory;
+
+    [ObservableProperty]
+    private string? note;
+
+    [ObservableProperty]
+    private DateTime startDate = DateTime.Today;
+
+    [ObservableProperty]
+    private bool hasEndDate;
+
+    [ObservableProperty]
+    private DateTime? endDate;
+
+    [ObservableProperty]
+    private TransactionSeriesInterval selectedInterval =
+        TransactionSeriesInterval.Monthly;
+
+    public ObservableCollection<Account> Accounts { get; } = new();
+
+    public ObservableCollection<Category> Categories { get; } = new();
+
+    public ObservableCollection<TransactionType> TransactionTypes { get; } =
+        new(Enum.GetValues<TransactionType>());
+
+    public ObservableCollection<TransactionSeriesInterval> Intervals { get; } =
+        new(Enum.GetValues<TransactionSeriesInterval>());
+
+    public AddTransactionSeriesViewModel(
+        DatabaseService databaseService)
+    {
+        this.databaseService = databaseService;
+    }
+
+    public async Task LoadAccountsAsync()
+    {
+        var accounts = await databaseService.GetAccountsAsync();
+
+        Accounts.Clear();
+
+        foreach (var account in accounts.Where(account => account.IsActive))
+        {
+            Accounts.Add(account);
+        }
+    }
+
+    public async Task LoadCategoriesAsync()
+    {
+        var categories = await databaseService.GetCategoriesAsync();
+
+        Categories.Clear();
+
+        foreach (var category in categories.Where(category =>
+                     category.Type == SelectedTransactionType))
+        {
+            Categories.Add(category);
+        }
+
+        SelectedCategory = Categories.FirstOrDefault();
+    }
+
+    [RelayCommand]
+    private async Task SaveAsync()
+    {
+        if (string.IsNullOrWhiteSpace(Title))
+        {
+            await Shell.Current.DisplayAlertAsync(
+                "Fehler",
+                "Bitte gib einen Titel für die Transaktionsserie ein.",
+                "OK");
+
+            return;
+        }
+
+        if (SelectedAccount is null)
+        {
+            await Shell.Current.DisplayAlertAsync(
+                "Fehler",
+                "Bitte wähle ein Konto aus.",
+                "OK");
+
+            return;
+        }
+
+        if (Amount <= 0)
+        {
+            await Shell.Current.DisplayAlertAsync(
+                "Fehler",
+                "Der Betrag muss größer als 0 sein.",
+                "OK");
+
+            return;
+        }
+
+        if (HasEndDate && EndDate is not null &&
+            EndDate.Value.Date < StartDate.Date)
+        {
+            await Shell.Current.DisplayAlertAsync(
+                "Fehler",
+                "Das Enddatum darf nicht vor dem Startdatum liegen.",
+                "OK");
+
+            return;
+        }
+
+        var transactionSeries = new TransactionSeries
+        {
+            Id = Guid.NewGuid(),
+
+            Title = Title.Trim(),
+
+            AccountId = SelectedAccount.Id,
+
+            Amount = Amount,
+
+            Type = SelectedTransactionType,
+
+            Category = SelectedCategory?.Name,
+
+            Note = string.IsNullOrWhiteSpace(Note)
+                ? null
+                : Note.Trim(),
+
+            StartDate = StartDate,
+
+            EndDate = HasEndDate
+                ? EndDate
+                : null,
+
+            Interval = SelectedInterval,
+
+            LastGeneratedDate = null,
+
+            IsActive = true
+        };
+
+        await databaseService.SaveTransactionSeriesAsync(
+            transactionSeries);
+
+        await Shell.Current.GoToAsync("..");
+    }
+
+    partial void OnSelectedTransactionTypeChanged(
+        TransactionType value)
+    {
+        _ = LoadCategoriesAsync();
+    }
+}

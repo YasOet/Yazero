@@ -49,6 +49,12 @@ namespace Yazero_Finance
             builder.Services.AddTransient<CategoriesPage>();
             builder.Services.AddTransient<CategoriesViewModel>();
 
+            builder.Services.AddTransient<TransactionSeriesPage>();
+            builder.Services.AddTransient<TransactionSeriesViewModel>();
+
+            builder.Services.AddTransient<AddTransactionSeriesPage>();
+            builder.Services.AddTransient<AddTransactionSeriesViewModel>();
+
             return builder.Build();
         }
     }

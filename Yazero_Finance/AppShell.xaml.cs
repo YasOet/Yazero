@@ -1,4 +1,6 @@
-﻿namespace Yazero_Finance;
+﻿using Yazero_Finance.Views;
+
+namespace Yazero_Finance;
 
 public partial class AppShell : Shell
 {
@@ -7,19 +9,23 @@ public partial class AppShell : Shell
         InitializeComponent();
 
         Routing.RegisterRoute(
-            "AddAccountPage",
+            nameof(AddAccountPage),
             typeof(Views.AddAccountPage));
 
         Routing.RegisterRoute(
-            "AccountDetailsPage",
+            nameof(AccountDetailsPage),
             typeof(Views.AccountDetailsPage));
 
         Routing.RegisterRoute(
-            "AddTransactionPage",
+            nameof(AddTransactionPage),
             typeof(Views.AddTransactionPage));
 
         Routing.RegisterRoute(
-            "CategoriesPage",
+            nameof(CategoriesPage),
             typeof(Views.CategoriesPage));
+
+        Routing.RegisterRoute(
+            nameof(AddTransactionSeriesPage),
+            typeof(AddTransactionSeriesPage));
     }
 }

@@ -28,4 +28,9 @@
         Title="Transaktionen"
         ContentTemplate="{DataTemplate views:TransactionsPage}"
         Route="TransactionsPage" />
+    
+    <ShellContent
+        Title="Transaktionsserien"
+        ContentTemplate="{DataTemplate views:TransactionSeriesPage}"
+        Route="TransactionSeriesPage" />
 </Shell>

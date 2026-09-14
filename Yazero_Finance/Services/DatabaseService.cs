@@ -21,6 +21,7 @@ public class DatabaseService
         await database.CreateTableAsync<Account>();
         await database.CreateTableAsync<Transaction>();
         await database.CreateTableAsync<Category>();
+        await database.CreateTableAsync<TransactionSeries>();
         await SeedCategoriesAsync();
     }
 
@@ -75,6 +76,43 @@ public class DatabaseService
             .Table<Transaction>()
             .Where(transaction => transaction.Id == id)
             .FirstOrDefaultAsync();
+    }
+
+    public async Task<List<TransactionSeries>> GetTransactionSeriesAsync()
+    {
+        await InitAsync();
+
+        return await database!
+            .Table<TransactionSeries>()
+            .OrderBy(series => series.Title)
+            .ToListAsync();
+    }
+
+    public async Task<TransactionSeries?> GetTransactionSeriesAsync(Guid seriesId)
+    {
+        await InitAsync();
+
+        return await database!
+            .Table<TransactionSeries>()
+            .FirstOrDefaultAsync(series => series.Id == seriesId);
+    }
+
+    public async Task<int> SaveTransactionSeriesAsync(
+        TransactionSeries transactionSeries)
+    {
+        await InitAsync();
+
+        return await database!
+            .InsertOrReplaceAsync(transactionSeries);
+    }
+
+    public async Task<int> DeleteTransactionSeriesAsync(
+        TransactionSeries transactionSeries)
+    {
+        await InitAsync();
+
+        return await database!
+            .DeleteAsync(transactionSeries);
     }
 
     public async Task<int> SaveTransactionAsync(Transaction transaction)
