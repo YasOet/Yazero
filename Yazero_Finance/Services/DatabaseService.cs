@@ -68,6 +68,107 @@ public class DatabaseService
             .ToListAsync();
     }
 
+    public async Task<List<Transaction>> GetTransactionsForAccountAsync(
+    Guid accountId)
+    {
+        await InitAsync();
+
+        return await database!
+            .Table<Transaction>()
+            .Where(transaction => transaction.AccountId == accountId)
+            .OrderBy(transaction => transaction.Date)
+            .ToListAsync();
+    }
+
+    public async Task<List<AccountChartPoint>> GetAccountChartPointsAsync(
+    Guid accountId)
+    {
+        await InitAsync();
+
+        var account = await GetAccountAsync(accountId);
+
+        if (account is null)
+            return new List<AccountChartPoint>();
+
+        var transactions =
+            await GetTransactionsForAccountAsync(accountId);
+
+        var appliedTransactions = transactions
+            .Where(transaction => transaction.IsAppliedToAccount)
+            .OrderBy(transaction => transaction.Date)
+            .ToList();
+
+        if (appliedTransactions.Count == 0)
+            return new List<AccountChartPoint>();
+
+        // Aktuellen Kontostand rückwärts auf den Stand
+        // vor der ersten dargestellten Buchung zurückrechnen.
+        decimal capital = account.Balance;
+
+        foreach (var transaction in appliedTransactions)
+        {
+            if (transaction.Type == TransactionType.Income)
+            {
+                capital -= transaction.Amount;
+            }
+            else if (transaction.Type == TransactionType.Expense)
+            {
+                capital += transaction.Amount;
+            }
+        }
+
+        // Mehrere Buchungen am selben Tag werden zusammengefasst.
+        var dailyTransactions = appliedTransactions
+            .GroupBy(transaction => transaction.Date.Date)
+            .OrderBy(group => group.Key);
+
+        var points = new List<AccountChartPoint>();
+
+        // Startpunkt vor der ersten Buchung.
+        // Dieser zeigt den Kontostand vor der ersten Transaktion.
+        var firstTransactionDate = dailyTransactions
+            .Select(group => group.Key)
+            .First();
+
+        var previousDay = firstTransactionDate.AddDays(-1);
+
+        points.Add(new AccountChartPoint
+        {
+            Date = previousDay,
+            AccountId = account.Id,
+            AccountName = account.Name,
+            Capital = capital,
+            Belastung = 0,
+            Einnahme = 0
+        });
+
+        foreach (var day in dailyTransactions)
+        {
+            decimal dailyIncome = day
+                .Where(transaction => transaction.Type == TransactionType.Income)
+                .Sum(transaction => transaction.Amount);
+
+            decimal dailyExpenses = day
+                .Where(transaction => transaction.Type == TransactionType.Expense)
+                .Sum(transaction => transaction.Amount);
+
+            capital += dailyIncome;
+            capital -= dailyExpenses;
+
+            points.Add(new AccountChartPoint
+            {
+                Date = day.Key,
+                AccountId = account.Id,
+                AccountName = account.Name,
+                Capital = capital,
+                Belastung = dailyExpenses,
+                Einnahme = dailyIncome
+            });
+        }
+
+        return points;
+    }
+
     public async Task<Transaction?> GetTransactionAsync(Guid id)
     {
         await InitAsync();
@@ -86,6 +187,93 @@ public class DatabaseService
             .Table<TransactionSeries>()
             .OrderBy(series => series.Title)
             .ToListAsync();
+    }
+
+    public async Task<List<TransactionSeries>> GetActiveTransactionSeriesAsync()
+    {
+        await InitAsync();
+
+        return await database!
+            .Table<TransactionSeries>()
+            .Where(series => series.IsActive)
+            .OrderBy(series => series.StartDate)
+            .ToListAsync();
+    }
+    private DateTime GetNextTransactionSeriesDate(
+    DateTime currentDate,
+    TransactionSeriesInterval interval)
+    {
+        return interval switch
+        {
+            TransactionSeriesInterval.Weekly =>
+                currentDate.AddDays(7),
+
+            TransactionSeriesInterval.Monthly =>
+                currentDate.AddMonths(1),
+
+            TransactionSeriesInterval.Yearly =>
+                currentDate.AddYears(1),
+
+            _ => currentDate
+        };
+    }
+
+    public async Task GenerateDueTransactionSeriesAsync()
+    {
+        await InitAsync();
+
+        var transactionSeries =
+            await GetActiveTransactionSeriesAsync();
+
+        var today = DateTime.Today;
+
+        foreach (var series in transactionSeries)
+        {
+            var nextDate = series.LastGeneratedDate is null
+                ? series.StartDate.Date
+                : GetNextTransactionSeriesDate(
+                    series.LastGeneratedDate.Value.Date,
+                    series.Interval);
+
+            while (nextDate <= today)
+            {
+                if (series.EndDate is not null &&
+                    nextDate > series.EndDate.Value.Date)
+                {
+                    break;
+                }
+
+                var transaction = new Transaction
+                {
+                    Id = Guid.NewGuid(),
+
+                    AccountId = series.AccountId,
+
+                    Title = series.Title,
+
+                    Amount = series.Amount,
+
+                    Type = series.Type,
+
+                    Category = series.Category,
+
+                    Note = series.Note,
+
+                    Date = nextDate
+                };
+
+                await SaveTransactionAsync(transaction);
+                await ApplyTransactionAsync(transaction);
+
+                series.LastGeneratedDate = nextDate;
+
+                await SaveTransactionSeriesAsync(series);
+
+                nextDate = GetNextTransactionSeriesDate(
+                    nextDate,
+                    series.Interval);
+            }
+        }
     }
 
     public async Task<TransactionSeries?> GetTransactionSeriesAsync(Guid seriesId)
@@ -252,5 +440,81 @@ public class DatabaseService
         category.IsActive = false;
 
         return await database!.UpdateAsync(category);
+    }
+
+    public async Task<List<Transaction>> GetProjectedTransactionsAsync(
+    Guid accountId,
+    DateTime startDate,
+    DateTime endDate)
+    {
+        await InitAsync();
+
+        var seriesList = await database!
+            .Table<TransactionSeries>()
+            .Where(series =>
+                series.AccountId == accountId &&
+                series.IsActive)
+            .ToListAsync();
+
+        System.Diagnostics.Debug.WriteLine(
+    $"Serien für {accountId}: {seriesList.Count}");
+
+        var projectedTransactions = new List<Transaction>();
+
+        foreach (var series in seriesList)
+        {
+            System.Diagnostics.Debug.WriteLine(
+    $"Serie: {series.Title} | Start: {series.StartDate:dd.MM.yyyy} | " +
+    $"Nächste: {series.NextExecutionDate:dd.MM.yyyy} | " +
+    $"Aktiv: {series.IsActive}");
+            var executionDate = series.NextExecutionDate;
+
+            while (executionDate is not null &&
+                   executionDate.Value.Date <= endDate.Date)
+            {
+                if (executionDate.Value.Date >= startDate.Date)
+                {
+                    projectedTransactions.Add(
+                        new Transaction
+                        {
+                            Id = Guid.NewGuid(),
+                            AccountId = series.AccountId,
+                            Title = series.Title,
+                            Amount = series.Amount,
+                            Type = series.Type,
+                            Category = series.Category,
+                            Note = series.Note,
+                            Date = executionDate.Value.Date,
+                            CreatedAt = DateTime.UtcNow,
+                            IsAppliedToAccount = false
+                        });
+                }
+
+                executionDate = series.Interval switch
+                {
+                    TransactionSeriesInterval.Weekly =>
+                        executionDate.Value.AddDays(7),
+
+                    TransactionSeriesInterval.Monthly =>
+                        executionDate.Value.AddMonths(1),
+
+                    TransactionSeriesInterval.Yearly =>
+                        executionDate.Value.AddYears(1),
+
+                    _ => null
+                };
+
+                if (series.EndDate is not null &&
+                    executionDate is not null &&
+                    executionDate.Value.Date > series.EndDate.Value.Date)
+                {
+                    executionDate = null;
+                }
+            }
+        }
+
+        return projectedTransactions
+            .OrderBy(transaction => transaction.Date)
+            .ToList();
     }
 }

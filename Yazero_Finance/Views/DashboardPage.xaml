@@ -34,36 +34,49 @@
 
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="8">
-                <Label
-                    Text="Ausgabenzeitraum"
-                    FontSize="16"
-                    FontAttributes="Bold" />
+            <VerticalStackLayout Spacing="12">
 
-                <Picker
-                    Title="Zeitraum auswählen"
-                    ItemsSource="{Binding TimeRanges}"
-                    SelectedItem="{Binding SelectedTimeRange}"
-                    ItemDisplayBinding="{Binding ., Converter={StaticResource DashboardTimeRangeConverter}}" />
-
-                <VerticalStackLayout Spacing="12">
-
-                    <Label
-                        Text="Ausgaben im Zeitverlauf"
+                    <Label Text="Kontostand und Belastungen im Zeitverlauf"
                         FontSize="22"
                         FontAttributes="Bold" />
+                <VerticalStackLayout
+                    Spacing="10">
+                    <Picker
+                        Title="Zeitraum auswählen"
+                        ItemsSource="{Binding TimeRanges}"
+                        SelectedItem="{Binding SelectedTimeRange}"
+                        ItemDisplayBinding="{Binding ., Converter={StaticResource DashboardTimeRangeConverter}}" />
+                    <Picker
+                        Title="Konto auswählen"
+                        ItemsSource="{Binding Accounts}"
+                        SelectedItem="{Binding SelectedAccount}"
+                        ItemDisplayBinding="{Binding Name}" />
+                    <Picker
+                        Title="Prognosezeitraum"
+                        ItemsSource="{Binding FutureDayOptions}"
+                        SelectedItem="{Binding FutureDays}" />
+                </VerticalStackLayout>
+                <HorizontalStackLayout
+                    Spacing="10"
+                    Margin="0,10,0,10">
 
+                    <Label
+                        Text="Transaktionsserien einbeziehen"
+                        VerticalOptions="Center" />
+
+                    <Switch
+                        IsToggled="{Binding ShowFutureSeries}" />
+                    </HorizontalStackLayout>
                     <lvc:CartesianChart
-                        Series="{Binding ExpenseSeries}"
-                        XAxes="{Binding ExpenseXAxes}"
-                        YAxes="{Binding ExpenseYAxes}"
+                        Series="{Binding AccountSeries}"
+                        XAxes="{Binding AccountXAxes}"
+                        YAxes="{Binding AccountYAxes}"
                         HeightRequest="250" />
 
-                </VerticalStackLayout>
-            </VerticalStackLayout>
+             </VerticalStackLayout>
 
 
-            <!-- Gesamtvermögen -->
+                <!-- Gesamtvermögen -->
             <VerticalStackLayout
                 Padding="20"
                 Spacing="8">

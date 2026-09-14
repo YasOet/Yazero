@@ -10,6 +10,14 @@ public partial class AddTransactionSeriesViewModel : ObservableObject
 {
     private readonly DatabaseService databaseService;
 
+    private Guid? editingTransactionSeriesId; 
+    private TransactionSeries? editingTransactionSeries;
+
+    [ObservableProperty]
+    private bool isActive = true;
+    [ObservableProperty]
+    private bool isEditing;
+
     [ObservableProperty]
     private string title = string.Empty;
 
@@ -85,6 +93,46 @@ public partial class AddTransactionSeriesViewModel : ObservableObject
         SelectedCategory = Categories.FirstOrDefault();
     }
 
+    public async Task LoadTransactionSeriesAsync(Guid transactionSeriesId)
+    {
+        await LoadAccountsAsync();
+
+        var transactionSeries =
+            await databaseService.GetTransactionSeriesAsync(
+                transactionSeriesId);
+
+        if (transactionSeries is null)
+            return;
+
+        editingTransactionSeries = transactionSeries;
+        editingTransactionSeriesId = transactionSeries.Id;
+
+        IsEditing = true;
+        IsActive = transactionSeries.IsActive;
+
+        Title = transactionSeries.Title;
+        Amount = transactionSeries.Amount;
+        SelectedTransactionType = transactionSeries.Type;
+        StartDate = transactionSeries.StartDate;
+
+        HasEndDate = transactionSeries.EndDate is not null;
+        EndDate = transactionSeries.EndDate;
+
+        SelectedInterval = transactionSeries.Interval;
+
+        Note = transactionSeries.Note;
+
+        SelectedAccount = Accounts
+            .FirstOrDefault(account =>
+                account.Id == transactionSeries.AccountId);
+
+        await LoadCategoriesAsync();
+
+        SelectedCategory = Categories
+            .FirstOrDefault(category =>
+                category.Name == transactionSeries.Category);
+    }
+
     [RelayCommand]
     private async Task SaveAsync()
     {
@@ -107,6 +155,9 @@ public partial class AddTransactionSeriesViewModel : ObservableObject
 
             return;
         }
+
+        System.Diagnostics.Debug.WriteLine(
+    $"Serie wird gespeichert: {Title} | Konto: {SelectedAccount.Name} | AccountId: {SelectedAccount.Id}");
 
         if (Amount <= 0)
         {
@@ -131,7 +182,7 @@ public partial class AddTransactionSeriesViewModel : ObservableObject
 
         var transactionSeries = new TransactionSeries
         {
-            Id = Guid.NewGuid(),
+            Id = editingTransactionSeriesId ?? Guid.NewGuid(),
 
             Title = Title.Trim(),
 
@@ -155,13 +206,35 @@ public partial class AddTransactionSeriesViewModel : ObservableObject
 
             Interval = SelectedInterval,
 
-            LastGeneratedDate = null,
+            LastGeneratedDate = editingTransactionSeries?.LastGeneratedDate,
 
-            IsActive = true
+            IsActive = IsActive
         };
 
         await databaseService.SaveTransactionSeriesAsync(
             transactionSeries);
+
+        await Shell.Current.GoToAsync("..");
+    }
+
+    [RelayCommand]
+    private async Task DeleteAsync()
+    {
+        if (editingTransactionSeries is null)
+            return;
+
+        var shouldDelete = await Shell.Current.DisplayAlertAsync(
+            "Transaktionsserie löschen",
+            $"Möchtest du die Transaktionsserie „{editingTransactionSeries.Title}“ wirklich löschen?\n\n" +
+            "Bereits erzeugte Transaktionen bleiben erhalten.",
+            "Löschen",
+            "Abbrechen");
+
+        if (!shouldDelete)
+            return;
+
+        await databaseService.DeleteTransactionSeriesAsync(
+            editingTransactionSeries);
 
         await Shell.Current.GoToAsync("..");
     }

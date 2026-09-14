@@ -28,4 +28,59 @@ public class TransactionSeries
     public DateTime? LastGeneratedDate { get; set; }
 
     public bool IsActive { get; set; } = true;
+
+    [Ignore]
+    public string AccountName { get; set; } = string.Empty;
+
+    [Ignore]
+    public string TypeDisplay =>
+    Type == TransactionType.Income
+        ? "Einnahme"
+        : "Ausgabe";
+
+    [Ignore]
+    public string StatusDisplay =>
+        IsActive
+            ? "Aktiv"
+            : "Pausiert";
+
+    [Ignore]
+    public DateTime? NextExecutionDate =>
+        CalculateNextExecutionDate();
+
+    private DateTime? CalculateNextExecutionDate()
+    {
+        if (!IsActive)
+            return null;
+
+        var nextDate = LastGeneratedDate is null
+            ? StartDate.Date
+            : Interval switch
+            {
+                TransactionSeriesInterval.Weekly =>
+                    LastGeneratedDate.Value.Date.AddDays(7),
+
+                TransactionSeriesInterval.Monthly =>
+                    LastGeneratedDate.Value.Date.AddMonths(1),
+
+                TransactionSeriesInterval.Yearly =>
+                    LastGeneratedDate.Value.Date.AddYears(1),
+
+                _ => StartDate.Date
+            };
+
+        if (EndDate is not null &&
+            nextDate > EndDate.Value.Date)
+        {
+            return null;
+        }
+
+        return nextDate;
+    }
+
+    [Ignore]
+    public string NextExecutionDisplay =>
+        NextExecutionDate is null
+            ? "Keine weitere Ausführung"
+            : $"Nächste Ausführung: {NextExecutionDate.Value:dd.MM.yyyy}";
 }

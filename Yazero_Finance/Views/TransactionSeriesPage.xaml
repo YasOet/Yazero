@@ -4,7 +4,15 @@
     x:Class="Yazero_Finance.Views.TransactionSeriesPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:Yazero_Finance.Converters"
     Title="Transaktionsserien">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:TransactionSeriesIntervalConverter
+            x:Key="TransactionSeriesIntervalConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
     <Grid
         Padding="20"
@@ -35,7 +43,8 @@
         <CollectionView
             Grid.Row="1"
             ItemsSource="{Binding TransactionSeries}"
-            SelectionMode="None">
+            SelectedItem="{Binding SelectedTransactionSeries}"
+            SelectionMode="Single">
 
             <CollectionView.EmptyView>
                 <Label
@@ -50,12 +59,15 @@
 
                     <Border
                         Padding="16"
-                        Margin="0,0,0,10"
+                        Margin="0,0,0,12"
                         StrokeThickness="1">
 
                         <Grid
                             ColumnDefinitions="*,Auto"
-                            RowDefinitions="Auto,Auto">
+                            RowDefinitions="Auto,Auto,Auto,Auto"
+                            RowSpacing="6">
+
+                            <!-- Titel -->
 
                             <Label
                                 Grid.Row="0"
@@ -64,20 +76,65 @@
                                 FontSize="18"
                                 FontAttributes="Bold" />
 
-                            <Label
-                                Grid.Row="1"
-                                Grid.Column="0"
-                                Text="{Binding Interval}"
-                                FontSize="14" />
+                            <!-- Betrag -->
 
                             <Label
                                 Grid.Row="0"
-                                Grid.RowSpan="2"
                                 Grid.Column="1"
+                                Grid.RowSpan="2"
                                 Text="{Binding Amount, StringFormat='{0:N2} €'}"
-                                FontSize="17"
+                                TextColor="{Binding Type, Converter={StaticResource TransactionAmountColorConverter}}"
+                                FontSize="18"
                                 FontAttributes="Bold"
-                                VerticalOptions="Center" />
+                                VerticalOptions="Center"
+                                HorizontalTextAlignment="End" />
+
+                            <!-- Einnahme / Ausgabe -->
+
+                            <HorizontalStackLayout
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Spacing="6">
+
+                                <Label
+                                    Text="{Binding TypeDisplay}"
+                                    FontSize="14" />
+
+                                <Label
+                                    Text="·"
+                                    FontSize="14" />
+
+                                <Label
+                                    Text="{Binding Interval, Converter={StaticResource TransactionSeriesIntervalConverter}}"
+                                    FontSize="14" />
+
+                                <Label
+                                    Text="·"
+                                    FontSize="14" />
+
+                                <Label
+                                    Text="{Binding AccountName}"
+                                    FontSize="14" />
+                            </HorizontalStackLayout>
+
+                            <!-- Status -->
+
+                            <Label
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="2"
+                                Text="{Binding StatusDisplay}"
+                                FontSize="14" />
+
+                            <!-- Nächste Ausführung -->
+
+                            <Label
+                                Grid.Row="3"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="2"
+                                Text="{Binding NextExecutionDisplay}"
+                                FontSize="13"
+                                Opacity="0.7" />
 
                         </Grid>
 

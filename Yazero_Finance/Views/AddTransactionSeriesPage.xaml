@@ -90,6 +90,18 @@
 
             <!-- Wiederholung -->
 
+
+            <HorizontalStackLayout Spacing="10">
+
+                <Switch
+                    IsToggled="{Binding IsActive}" />
+
+                            <Label
+                    Text="Serie aktiv"
+                    VerticalOptions="Center" />
+
+            </HorizontalStackLayout>
+
             <Picker
                 Title="Wiederholung"
                 ItemsSource="{Binding Intervals}"
@@ -98,6 +110,11 @@
             <Button
                 Text="Transaktionsserie speichern"
                 Command="{Binding SaveCommand}" />
+
+            <Button
+                Text="Transaktionsserie löschen"
+                Command="{Binding DeleteCommand}"
+                IsVisible="{Binding IsEditing}" />
 
         </VerticalStackLayout>
 
