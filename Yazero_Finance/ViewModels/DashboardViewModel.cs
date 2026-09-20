@@ -70,6 +70,8 @@ public partial class DashboardViewModel : ObservableObject
 
     public ObservableCollection<Transaction> RecentTransactions { get; } = new();
 
+    public ObservableCollection<Transaction> UpcomingTransactions { get; } = new();
+
     [ObservableProperty]
     private bool showFutureSeries = true;
 
@@ -85,7 +87,6 @@ public partial class DashboardViewModel : ObservableObject
         60,
         90
     };
-
     public DashboardViewModel(DatabaseService databaseService)
     {
         this.databaseService = databaseService;
@@ -208,6 +209,7 @@ public partial class DashboardViewModel : ObservableObject
         }
 
         await LoadAccountChartDataAsync();
+        await LoadUpcomingTransactionsAsync();
     }
     private DateTime GetStartDate()
     {
@@ -457,6 +459,48 @@ public partial class DashboardViewModel : ObservableObject
         BuildAccountChartSeries();
 
         OnPropertyChanged(nameof(AccountXAxes));
+    }
+
+    private async Task LoadUpcomingTransactionsAsync()
+    {
+        UpcomingTransactions.Clear();
+
+        var startDate = DateTime.Today.AddDays(1);
+        var endDate = DateTime.Today.AddDays(7);
+
+        var accounts =
+            await databaseService.GetAccountsAsync();
+
+        var activeAccounts = accounts
+            .Where(account => account.IsActive)
+            .ToList();
+
+        foreach (var account in activeAccounts)
+        {
+            var transactions =
+                await databaseService.GetProjectedTransactionsAsync(
+                    account.Id,
+                    startDate,
+                    endDate);
+
+            foreach (var transaction in transactions)
+            {
+                transaction.AccountName = account.Name;
+
+                UpcomingTransactions.Add(transaction);
+            }
+        }
+
+        var sortedTransactions = UpcomingTransactions
+            .OrderBy(transaction => transaction.Date)
+            .ToList();
+
+        UpcomingTransactions.Clear();
+
+        foreach (var transaction in sortedTransactions)
+        {
+            UpcomingTransactions.Add(transaction);
+        }
     }
 
     private void BuildAccountChartSeries()

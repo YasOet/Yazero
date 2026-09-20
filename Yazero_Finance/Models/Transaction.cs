@@ -33,4 +33,20 @@ public class Transaction
         Type == TransactionType.Income
             ? $"+{Amount:N2} €"
             : $"-{Amount:N2} €";
+
+    [Ignore]
+    public string DaysUntilDisplay
+    {
+        get
+        {
+            var days = (Date.Date - DateTime.Today).Days;
+
+            return days switch
+            {
+                0 => "Heute",
+                1 => "Morgen",
+                _ => $"In {days} Tagen"
+            };
+        }
+    }
 }

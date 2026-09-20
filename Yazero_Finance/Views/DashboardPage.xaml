@@ -24,93 +24,38 @@
             <VerticalStackLayout Spacing="4">
 
                 <Label
-                    Text="Guten Abend"
-                    FontSize="16" />
-
-                <Label
                     Text="Willkommen bei Yazero Finance"
                     FontSize="28"
-                    FontAttributes="Bold" />
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center"/>
 
             </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="12">
-
-                    <Label Text="Kontostand und Belastungen im Zeitverlauf"
-                        FontSize="22"
-                        FontAttributes="Bold" />
-                <VerticalStackLayout
-                    Spacing="10">
-                    <Picker
-                        Title="Zeitraum auswählen"
-                        ItemsSource="{Binding TimeRanges}"
-                        SelectedItem="{Binding SelectedTimeRange}"
-                        ItemDisplayBinding="{Binding ., Converter={StaticResource DashboardTimeRangeConverter}}" />
-                    <Picker
-                        Title="Konto auswählen"
-                        ItemsSource="{Binding Accounts}"
-                        SelectedItem="{Binding SelectedAccount}"
-                        ItemDisplayBinding="{Binding Name}" />
-                    <Picker
-                        Title="Prognosezeitraum"
-                        ItemsSource="{Binding FutureDayOptions}"
-                        SelectedItem="{Binding FutureDays}" />
-                </VerticalStackLayout>
-                <HorizontalStackLayout
-                    Spacing="10"
-                    Margin="0,10,0,10">
-
-                    <Label
-                        Text="Transaktionsserien einbeziehen"
-                        VerticalOptions="Center" />
-
-                    <Switch
-                        IsToggled="{Binding ShowFutureSeries}" />
-                    </HorizontalStackLayout>
-                    <lvc:CartesianChart
-                        Series="{Binding AccountSeries}"
-                        XAxes="{Binding AccountXAxes}"
-                        YAxes="{Binding AccountYAxes}"
-                        HeightRequest="250" />
-
-             </VerticalStackLayout>
-
-
-                <!-- Gesamtvermögen -->
-            <VerticalStackLayout
-                Padding="20"
-                Spacing="8">
-
-                <Label
-                    Text="Gesamtvermögen"
-                    HorizontalTextAlignment="Center"
-                    FontSize="16" />
-
-                <Label
-                    Text="{Binding TotalBalance, StringFormat='{}{0:N2} €'}"
-                    FontSize="32"
-                    HorizontalTextAlignment="Center"
-                    FontAttributes="Bold" />
-
-            </VerticalStackLayout>
-
-            <!-- 
-                Transaktions Serie einfügen ->
-                    Nächste Zahlung Topic, Betrag, Konto
-                Chart nach Konten Anpassen.
-                App Erinnerung das eine Zahlung bald anliegt. In den Einstellung dann einstellen wieviele Tage davor gewarnt werden soll.
-                Chart so einstellen das wenn eine Transaktion passiert, das dass kontenkapital runter geht und aktulisiert im chart nochmal ausgegeben wird damit man sehen kann das das Konto aufjedenfall noch Geld hat und wann es kein Geld mehr hat.
-            -->
-            
 
             <!-- Einnahmen und Ausgaben -->
             <Grid
-                ColumnDefinitions="*,*"
+                ColumnDefinitions="*,*,*"
                 ColumnSpacing="16">
+
+
+                <VerticalStackLayout
+                    Grid.Column="0"
+                    Padding="20"
+                    Spacing="8">
+
+                    <Label
+                        Text="Gesamtvermögen"
+                        FontSize="14" />
+
+                    <Label
+                        Text="{Binding TotalBalance, StringFormat='{}{0:N2} €'}"
+                        FontSize="22"
+                        FontAttributes="Bold" />
+
+                </VerticalStackLayout>
 
                 <!-- Einnahmen -->
                 <VerticalStackLayout
-                    Grid.Column="0"
+                    Grid.Column="1"
                     Padding="16"
                     Spacing="6">
 
@@ -128,7 +73,7 @@
 
                 <!-- Ausgaben -->
                 <VerticalStackLayout
-                    Grid.Column="1"
+                    Grid.Column="2"
                     Padding="16"
                     Spacing="6">
 
@@ -145,8 +90,126 @@
 
             </Grid>
 
-            <!-- Letzte Aktivitäten -->
             <VerticalStackLayout Spacing="12">
+                
+                <HorizontalStackLayout
+                    Spacing="10"
+                    Margin="0,10,0,10">
+
+                    <Label
+                        Text="Transaktionsserien einbeziehen"
+                        VerticalOptions="Center" />
+
+                    <Switch
+                        IsToggled="{Binding ShowFutureSeries}" />
+                    </HorizontalStackLayout>
+                    <lvc:CartesianChart
+                        Series="{Binding AccountSeries}"
+                        XAxes="{Binding AccountXAxes}"
+                        YAxes="{Binding AccountYAxes}"
+                        HeightRequest="250" />
+
+
+                <HorizontalStackLayout
+                    Spacing="10">
+                    <Picker
+                        Title="Zeitraum auswählen"
+                        ItemsSource="{Binding TimeRanges}"
+                        SelectedItem="{Binding SelectedTimeRange}"
+                        ItemDisplayBinding="{Binding ., Converter={StaticResource DashboardTimeRangeConverter}}" />
+                    <Picker
+                        Title="Konto auswählen"
+                        ItemsSource="{Binding Accounts}"
+                        SelectedItem="{Binding SelectedAccount}"
+                        ItemDisplayBinding="{Binding Name}" />
+                    <Picker
+                        Title="Prognosezeitraum"
+                        ItemsSource="{Binding FutureDayOptions}"
+                        SelectedItem="{Binding FutureDays}" />
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+
+
+            <VerticalStackLayout Spacing="12">
+
+                <Label
+                    Text="Anstehende Transaktionen"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    Margin="0,20,0,10" />
+
+                <CollectionView
+                    ItemsSource="{Binding UpcomingTransactions}"
+                    SelectionMode="None">
+
+                    <CollectionView.EmptyView>
+                        <Label
+                            Text="Keine anstehenden Transaktionen"
+                            FontSize="16" />
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border
+                                Padding="4"
+                                Margin="0,0,0,5"
+                                StrokeThickness="0"
+                                BackgroundColor="Black">
+
+                                <Grid
+                                    Padding="0,8"
+                                    ColumnDefinitions="Auto,Auto,*,Auto"
+                                    RowDefinitions="Auto,Auto">
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
+                                        FontSize="14"
+                                        VerticalOptions="Center" />
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="2"
+                                        Text="{Binding Title}"
+                                        FontAttributes="Bold"
+                                        Margin="15,0,0,0"
+                                        VerticalOptions="Center" />
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="3"
+                                        Text="{Binding DisplayAmount}"
+                                        FontAttributes="Bold"
+                                        VerticalOptions="Center" />
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="2"
+                                        Text="{Binding AccountName}"
+                                        FontSize="12"
+                                        Opacity="0.7"
+                                        Margin="15,2,0,0" />
+                                    
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Text="{Binding DaysUntilDisplay}"
+                                        FontSize="14"
+                                        Opacity="0.7"
+                                        Margin="15,0,0,0"
+                                        VerticalOptions="Center" />
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                <!-- Letzte Aktivitäten -->
+                </CollectionView>
+
                 <Label
                     Text="Letzte Transaktionen"
                     FontSize="22"
@@ -162,42 +225,45 @@
                             FontSize="16" />
                     </CollectionView.EmptyView>
 
+                    
                     <CollectionView.ItemTemplate>
                         <DataTemplate>
                             <Border
-                                Padding="16"
-                                Margin="0,0,0,10"
-                                StrokeThickness="1">
+                                Padding="4"
+                                Margin="0,0,0,5"
+                                StrokeThickness="0"
+                                BackgroundColor="Black">
 
                                 <Grid
-                                    ColumnDefinitions="*,Auto"
-                                    RowDefinitions="Auto,Auto,Auto"
-                                    ColumnSpacing="16"
-                                    RowSpacing="4">
+                                    Padding="0,8"
+                                    ColumnDefinitions="Auto,*,Auto"
+                                    RowDefinitions="Auto,Auto">
+
 
                                     <Label
                                         Grid.Row="0"
                                         Grid.Column="0"
+                                        Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
+                                        FontSize="14" />
+                                    
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="1"
                                         Text="{Binding Title}"
-                                        FontSize="17"
+                                        Margin="15,0,0,0"
                                         FontAttributes="Bold" />
 
                                     <Label
                                         Grid.Row="1"
-                                        Grid.Column="0"
-                                        Text="{Binding AccountName, StringFormat='Konto: {0}'}"
-                                        FontSize="13" />
-
-                                    <Label
-                                        Grid.Row="2"
-                                        Grid.Column="0"
-                                        Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
-                                        FontSize="13" />
+                                        Grid.Column="1"
+                                        Text="{Binding AccountName, StringFormat='{0}'}"
+                                        FontSize="12"
+                                        Opacity="0.7"
+                                        Margin="15,2,0,0" />
 
                                     <Label
                                         Grid.Row="0"
-                                        Grid.RowSpan="3"
-                                        Grid.Column="1"
+                                        Grid.Column="2"
                                         Text="{Binding DisplayAmount}"
                                         FontSize="17"
                                         FontAttributes="Bold"
