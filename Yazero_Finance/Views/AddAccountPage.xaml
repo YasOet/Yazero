@@ -45,7 +45,7 @@
                 <Entry
                     Placeholder="0,00"
                     Keyboard="Numeric"
-                    Text="{Binding Balance}" />
+                    Text="{Binding BalanceInput, Mode=TwoWay}" />
             </VerticalStackLayout>
 
             <Button

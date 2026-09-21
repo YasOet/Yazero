@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using Yazero_Finance.Models;
 using Yazero_Finance.Services;
 
@@ -20,7 +21,22 @@ public partial class AccountDetailsViewModel : ObservableObject, IQueryAttributa
     private AccountType selectedAccountType;
 
     [ObservableProperty]
+    private string balanceInput = string.Empty;
+
     private decimal balance;
+
+    public decimal Balance
+    {
+        get => balance;
+        private set
+        {
+            if (balance == value)
+                return;
+
+            balance = value;
+            OnPropertyChanged();
+        }
+    }
 
     public ObservableCollection<AccountType> AccountTypes { get; } = new(
         Enum.GetValues<AccountType>());
@@ -43,6 +59,10 @@ public partial class AccountDetailsViewModel : ObservableObject, IQueryAttributa
         Name = selectedAccount.Name;
         SelectedAccountType = selectedAccount.Type;
         Balance = selectedAccount.Balance;
+
+        BalanceInput = selectedAccount.Balance.ToString(
+            "0.00",
+            CultureInfo.GetCultureInfo("de-DE"));
     }
 
     [RelayCommand]
@@ -60,6 +80,22 @@ public partial class AccountDetailsViewModel : ObservableObject, IQueryAttributa
 
             return;
         }
+
+        if (!decimal.TryParse(
+        BalanceInput,
+        NumberStyles.Number,
+        CultureInfo.GetCultureInfo("de-DE"),
+        out var parsedBalance))
+        {
+            await Shell.Current.DisplayAlertAsync(
+                "Fehler",
+                "Bitte gib einen gültigen Betrag ein, z. B. 1250,50.",
+                "OK");
+
+            return;
+        }
+
+        Balance = parsedBalance;
 
         Account.Name = Name.Trim();
         Account.Type = SelectedAccountType;

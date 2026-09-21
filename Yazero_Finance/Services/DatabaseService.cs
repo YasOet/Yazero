@@ -456,17 +456,11 @@ public class DatabaseService
                 series.IsActive)
             .ToListAsync();
 
-        System.Diagnostics.Debug.WriteLine(
-    $"Serien für {accountId}: {seriesList.Count}");
 
         var projectedTransactions = new List<Transaction>();
 
         foreach (var series in seriesList)
         {
-            System.Diagnostics.Debug.WriteLine(
-    $"Serie: {series.Title} | Start: {series.StartDate:dd.MM.yyyy} | " +
-    $"Nächste: {series.NextExecutionDate:dd.MM.yyyy} | " +
-    $"Aktiv: {series.IsActive}");
             var executionDate = series.NextExecutionDate;
 
             while (executionDate is not null &&

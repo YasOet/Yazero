@@ -48,7 +48,7 @@ public partial class DashboardViewModel : ObservableObject
     [
         new Axis
         {
-            Labeler = value => $"{value:N0} €"
+            Labeler = value => $"{value:N2} €"
         }
     ];
     public Axis[] ExpenseXAxes { get; private set; } =
@@ -64,7 +64,7 @@ public partial class DashboardViewModel : ObservableObject
 [
     new Axis
     {
-        Labeler = value => $"{value:N0} €"
+        Labeler = value => $"{value:N2} €"
     }
 ];
 
@@ -443,9 +443,6 @@ public partial class DashboardViewModel : ObservableObject
                             IsProjected = true
                         });
                 }
-
-                System.Diagnostics.Debug.WriteLine(
-                    $"Prognose: {points.Count(point => point.IsProjected)} Punkte für {account.Name}");
             }
 
             foreach (var point in points

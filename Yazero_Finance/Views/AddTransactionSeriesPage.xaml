@@ -44,8 +44,8 @@
             <!-- Betrag -->
 
             <Entry
-                Placeholder="Betrag"
-                Text="{Binding Amount}"
+                Placeholder="0,00"
+                Text="{Binding AmountInput, Mode=TwoWay}"
                 Keyboard="Numeric" />
 
 

@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.ObjectModel;
+using System.Globalization;
 using Yazero_Finance.Models;
 using Yazero_Finance.Services;
 
@@ -20,7 +21,22 @@ public partial class AddTransactionViewModel : ObservableObject
     private TransactionType selectedTransactionType = TransactionType.Expense;
 
     [ObservableProperty]
+    private string amountInput = string.Empty;
+
     private decimal amount;
+
+    public decimal Amount
+    {
+        get => amount;
+        private set
+        {
+            if (amount == value)
+                return;
+
+            amount = value;
+            OnPropertyChanged();
+        }
+    }
 
     [ObservableProperty]
     private Category? selectedCategory;
@@ -91,15 +107,22 @@ public partial class AddTransactionViewModel : ObservableObject
             return;
         }
 
-        if (Amount <= 0)
+        if (!decimal.TryParse(
+            AmountInput,
+            NumberStyles.Number,
+            CultureInfo.GetCultureInfo("de-DE"),
+            out var parsedAmount) ||
+            parsedAmount <= 0)
         {
             await Shell.Current.DisplayAlertAsync(
                 "Fehler",
-                "Der Betrag muss größer als 0 sein.",
+                "Bitte gib einen gültigen Betrag ein, z. B. 12,50.",
                 "OK");
 
             return;
         }
+
+        Amount = parsedAmount;
 
         if (SelectedCategory is null)
         {
@@ -194,7 +217,13 @@ public partial class AddTransactionViewModel : ObservableObject
         OnPropertyChanged(nameof(SaveButtonText));
 
         Title = transaction.Title;
+
         Amount = transaction.Amount;
+
+        AmountInput = transaction.Amount.ToString(
+            "0.00",
+            CultureInfo.GetCultureInfo("de-DE"));
+
         SelectedTransactionType = transaction.Type;
         Note = transaction.Note;
         Date = transaction.Date;

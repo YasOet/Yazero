@@ -68,7 +68,7 @@
                 <Entry
                     Placeholder="0,00"
                     Keyboard="Numeric"
-                    Text="{Binding Amount}" />
+                    Text="{Binding AmountInput, Mode=TwoWay}" />
 
             </VerticalStackLayout>
 
