@@ -5,147 +5,288 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:converters="clr-namespace:Yazero_Finance.Converters"
-    Title="Transaktionen">
+    Title="Transaktionen"
+    BackgroundColor="{StaticResource Background}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
+
             <converters:TransactionAmountColorConverter
-            x:Key="TransactionAmountColorConverter" />
+                x:Key="TransactionAmountColorConverter" />
 
             <converters:TransactionTypeConverter
-            x:Key="TransactionTypeConverter" />
+                x:Key="TransactionTypeConverter" />
+
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <ScrollView>
-        <Grid
-            Padding="24"
-            RowDefinitions="Auto,Auto,Auto,Auto,*"
-            RowSpacing="20">
+
+    <Grid
+        Padding="24"
+        RowDefinitions="Auto,Auto,Auto,*"
+        RowSpacing="16">
+
+        <!-- ================================================= -->
+        <!-- HEADER                                            -->
+        <!-- ================================================= -->
+
+        <VerticalStackLayout
+            Grid.Row="0"
+            Spacing="4"
+            Margin="0,8,0,4">
 
             <Label
-                Grid.Row="0"
                 Text="Transaktionen"
                 FontSize="28"
-                FontAttributes="Bold"/>
+                FontAttributes="Bold"
+                TextColor="{StaticResource TextPrimary}" />
+
+            <Label
+                Text="Verwalte deine Einnahmen und Ausgaben"
+                FontSize="14"
+                TextColor="{StaticResource TextMuted}" />
+
+        </VerticalStackLayout>
+
+
+        <!-- ================================================= -->
+        <!-- ACTIONS                                            -->
+        <!-- ================================================= -->
+
+        <Grid
+            Grid.Row="1"
+            ColumnDefinitions="*,*"
+            ColumnSpacing="10">
 
             <Button
-                Grid.Row="1"
-                Text="Transaktion hinzufügen"
-                Command="{Binding AddTransactionCommand}"/>
+                Grid.Column="0"
+                Text="＋  Transaktion"
+                Command="{Binding AddTransactionCommand}"
+                BackgroundColor="{StaticResource Secondary}"
+                TextColor="{StaticResource TextOnSecondary}"
+                FontAttributes="Bold"
+                FontSize="14"
+                CornerRadius="12"
+                HeightRequest="48" />
 
             <Button
-                Grid.Row="2"
-                Text="Kategorien verwalten"
-                Command="{Binding ManageCategoriesCommand}" />
+                Grid.Column="1"
+                Text="Kategorien"
+                Command="{Binding ManageCategoriesCommand}"
+                BackgroundColor="{StaticResource InputBackground}"
+                TextColor="{StaticResource TextSecondary}"
+                BorderColor="{StaticResource BorderLight}"
+                BorderWidth="1"
+                FontAttributes="Bold"
+                FontSize="14"
+                CornerRadius="12"
+                HeightRequest="48" />
+
+        </Grid>
+
+
+        <!-- ================================================= -->
+        <!-- ACCOUNT FILTER                                    -->
+        <!-- ================================================= -->
+
+        <Border
+            Grid.Row="2"
+            Padding="14,4"
+            BackgroundColor="{StaticResource CardBackground}"
+            Stroke="{StaticResource Border}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 12">
 
             <Picker
-                Grid.Row="3"
                 Title="Nach Konto filtern"
+                TitleColor="{StaticResource TextMuted}"
+                TextColor="{StaticResource TextPrimary}"
+                BackgroundColor="Transparent"
                 ItemsSource="{Binding Accounts}"
                 SelectedItem="{Binding SelectedAccount}"
                 ItemDisplayBinding="{Binding Name}" />
 
-            <CollectionView
-                Grid.Row="4"
-                ItemsSource="{Binding Transactions}"
-                SelectionMode="None">
+        </Border>
 
 
-                <CollectionView.EmptyView>
+        <!-- ================================================= -->
+        <!-- TRANSACTIONS                                      -->
+        <!-- ================================================= -->
+
+        <CollectionView
+            Grid.Row="3"
+            ItemsSource="{Binding Transactions}"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+
+                <Border
+                    Padding="24"
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14">
+
                     <VerticalStackLayout
-                        Padding="20"
-                        Spacing="8"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center">
+                        Spacing="8">
 
                         <Label
                             Text="Noch keine Transaktionen"
-                            FontSize="20"
+                            FontSize="18"
                             FontAttributes="Bold"
+                            TextColor="{StaticResource TextPrimary}"
                             HorizontalTextAlignment="Center" />
 
                         <Label
                             Text="Füge deine erste Einnahme oder Ausgabe hinzu."
                             FontSize="14"
+                            TextColor="{StaticResource TextMuted}"
                             HorizontalTextAlignment="Center" />
 
                     </VerticalStackLayout>
-                </CollectionView.EmptyView>
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
+                </Border>
 
-                        <Border
-                            Padding="16"
-                            Margin="0,0,0,12"
-                            StrokeThickness="1">
+            </CollectionView.EmptyView>
 
-                            <Grid
-                                ColumnDefinitions="*,Auto,Auto,Auto"
-                                RowDefinitions="Auto,Auto,Auto,Auto"
-                                ColumnSpacing="16"
-                                RowSpacing="4">
 
-                                <Label
-                                    Grid.Row="0"
-                                    Grid.Column="0"
-                                    Text="{Binding Title}"
-                                    FontSize="18"
-                                    FontAttributes="Bold" />
+            <CollectionView.ItemTemplate>
 
-                                <Label
-                                    Grid.Row="1"
-                                    Grid.Column="0"
-                                    Text="{Binding Category, StringFormat='Kategorie: {0}'}"
-                                    FontSize="14" />
+                <DataTemplate>
 
-                                <Label
-                                    Grid.Row="2"
-                                    Grid.Column="0"
-                                    Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
-                                    FontSize="13" />
+                    <Border
+                        Padding="16"
+                        Margin="0,0,0,12"
+                        BackgroundColor="{StaticResource CardBackground}"
+                        Stroke="{StaticResource Border}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14">
 
-                                <Label
-                                    Grid.Row="3"
-                                    Grid.Column="0"
-                                    Text="{Binding AccountName, StringFormat='Konto: {0}'}"
-                                    FontSize="13" />
+                        <Grid
+                            ColumnDefinitions="*,Auto,Auto,Auto"
+                            RowDefinitions="Auto,Auto,Auto,Auto"
+                            ColumnSpacing="10"
+                            RowSpacing="4">
 
-                                <Label
-                                    Grid.Row="0"
-                                    Grid.RowSpan="4"
-                                    Grid.Column="1"
-                                    Text="{Binding DisplayAmount}"
-                                    TextColor="{Binding Type, Converter={StaticResource TransactionAmountColorConverter}}"
-                                    FontSize="18"
-                                    FontAttributes="Bold"
-                                    VerticalOptions="Center" />
-                                <Button
-                                    Grid.Row="0"
-                                    Grid.RowSpan="4"
-                                    Grid.Column="2"
-                                    Text="Bearbeiten"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditTransactionCommand}"
-                                    CommandParameter="{Binding}" />
-                                <Button
-                                    Grid.Row="0"
-                                    Grid.RowSpan="4"
-                                    Grid.Column="3"
-                                    Text="Löschen"
-                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteTransactionCommand}"
-                                    CommandParameter="{Binding}" />
 
-                            </Grid>
+                            <!-- ================================================= -->
+                            <!-- TITLE                                             -->
+                            <!-- ================================================= -->
 
-                        </Border>
+                            <Label
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                Text="{Binding Title}"
+                                FontSize="18"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}" />
 
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
 
-            </CollectionView>
+                            <!-- ================================================= -->
+                            <!-- CATEGORY                                          -->
+                            <!-- ================================================= -->
 
-        </Grid>
-    </ScrollView>
+                            <Label
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Text="{Binding Category, StringFormat='Kategorie: {0}'}"
+                                FontSize="13"
+                                TextColor="{StaticResource TextSecondary}" />
+
+
+                            <!-- ================================================= -->
+                            <!-- DATE                                              -->
+                            <!-- ================================================= -->
+
+                            <Label
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
+                                FontSize="12"
+                                TextColor="{StaticResource TextMuted}" />
+
+
+                            <!-- ================================================= -->
+                            <!-- ACCOUNT                                           -->
+                            <!-- ================================================= -->
+
+                            <Label
+                                Grid.Row="3"
+                                Grid.Column="0"
+                                Text="{Binding AccountName, StringFormat='Konto: {0}'}"
+                                FontSize="12"
+                                TextColor="{StaticResource TextMuted}" />
+
+
+                            <!-- ================================================= -->
+                            <!-- AMOUNT                                            -->
+                            <!-- ================================================= -->
+
+                            <Label
+                                Grid.Row="0"
+                                Grid.RowSpan="4"
+                                Grid.Column="1"
+                                Text="{Binding DisplayAmount}"
+                                TextColor="{Binding Type, Converter={StaticResource TransactionAmountColorConverter}}"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center"
+                                HorizontalTextAlignment="End" />
+
+
+                            <!-- ================================================= -->
+                            <!-- EDIT                                              -->
+                            <!-- ================================================= -->
+
+                            <Button
+                                Grid.Row="0"
+                                Grid.RowSpan="4"
+                                Grid.Column="2"
+                                Text="Bearbeiten"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditTransactionCommand}"
+                                CommandParameter="{Binding}"
+                                BackgroundColor="{StaticResource InputBackground}"
+                                TextColor="{StaticResource TextSecondary}"
+                                BorderColor="{StaticResource BorderLight}"
+                                BorderWidth="1"
+                                FontSize="12"
+                                CornerRadius="9"
+                                Padding="10,0"
+                                HeightRequest="38"
+                                VerticalOptions="Center" />
+
+
+                            <!-- ================================================= -->
+                            <!-- DELETE                                            -->
+                            <!-- ================================================= -->
+
+                            <Button
+                                Grid.Row="0"
+                                Grid.RowSpan="4"
+                                Grid.Column="3"
+                                Text="Löschen"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteTransactionCommand}"
+                                CommandParameter="{Binding}"
+                                BackgroundColor="{StaticResource ExpenseBackground}"
+                                TextColor="{StaticResource Expense}"
+                                BorderColor="{StaticResource ExpenseDark}"
+                                BorderWidth="1"
+                                FontSize="12"
+                                CornerRadius="9"
+                                Padding="10,0"
+                                HeightRequest="38"
+                                VerticalOptions="Center" />
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
 
 </ContentPage>

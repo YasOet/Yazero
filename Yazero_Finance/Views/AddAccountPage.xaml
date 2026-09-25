@@ -4,55 +4,155 @@
     x:Class="Yazero_Finance.Views.AddAccountPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Konto hinzufügen">
+    Title="Konto hinzufügen"
+    BackgroundColor="{StaticResource Background}">
 
     <ScrollView>
+
         <VerticalStackLayout
             Padding="24"
             Spacing="20">
 
-            <Label
-                Text="Neues Konto"
-                FontSize="28"
-                FontAttributes="Bold" />
+            <!-- ================================================= -->
+            <!-- HEADER                                            -->
+            <!-- ================================================= -->
 
-            <VerticalStackLayout Spacing="8">
+            <VerticalStackLayout
+                Spacing="4"
+                Margin="0,8,0,8">
+
                 <Label
-                    Text="Name"
-                    FontSize="16" />
+                    Text="Neues Konto"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource TextPrimary}" />
 
-                <Entry
-                    Placeholder="z. B. Girokonto"
-                    Text="{Binding Name}" />
+                <Label
+                    Text="Füge ein neues Konto zu deiner Finanzübersicht hinzu"
+                    FontSize="14"
+                    TextColor="{StaticResource TextMuted}" />
+
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="8">
-                <Label
-                    Text="Kontotyp"
-                    FontSize="16" />
 
-                <Picker
-                    Title="Kontotyp auswählen"
-                    ItemsSource="{Binding AccountTypes}"
-                    SelectedItem="{Binding SelectedAccountType}" />
-            </VerticalStackLayout>
+            <!-- ================================================= -->
+            <!-- ACCOUNT NAME                                      -->
+            <!-- ================================================= -->
 
-            <VerticalStackLayout Spacing="8">
-                <Label
-                    Text="Kontostand"
-                    FontSize="16" />
+            <Border
+                Padding="16"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14">
 
-                <Entry
-                    Placeholder="0,00"
-                    Keyboard="Numeric"
-                    Text="{Binding BalanceInput, Mode=TwoWay}" />
-            </VerticalStackLayout>
+                <VerticalStackLayout
+                    Spacing="8">
+
+                    <Label
+                        Text="Name"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                    <Entry
+                        Placeholder="z. B. Girokonto"
+                        PlaceholderColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
+                        Text="{Binding Name}"
+                        HeightRequest="48" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- ACCOUNT TYPE                                      -->
+            <!-- ================================================= -->
+
+            <Border
+                Padding="16"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout
+                    Spacing="8">
+
+                    <Label
+                        Text="Kontotyp"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                    <Picker
+                        Title="Kontotyp auswählen"
+                        TitleColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
+                        ItemsSource="{Binding AccountTypes}"
+                        SelectedItem="{Binding SelectedAccountType}"
+                        HeightRequest="48" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- BALANCE                                           -->
+            <!-- ================================================= -->
+
+            <Border
+                Padding="16"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout
+                    Spacing="8">
+
+                    <Label
+                        Text="Kontostand"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                    <Entry
+                        Placeholder="0,00"
+                        PlaceholderColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
+                        Keyboard="Numeric"
+                        Text="{Binding BalanceInput, Mode=TwoWay}"
+                        HeightRequest="48" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- SAVE                                               -->
+            <!-- ================================================= -->
 
             <Button
                 Text="Konto speichern"
-                Command="{Binding SaveCommand}" />
+                Command="{Binding SaveCommand}"
+                BackgroundColor="{StaticResource Secondary}"
+                TextColor="{StaticResource TextOnSecondary}"
+                FontAttributes="Bold"
+                FontSize="15"
+                CornerRadius="12"
+                HeightRequest="50"
+                Margin="0,8,0,0" />
 
         </VerticalStackLayout>
+
     </ScrollView>
 
 </ContentPage>

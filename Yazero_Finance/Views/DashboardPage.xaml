@@ -6,170 +6,310 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:converters="clr-namespace:Yazero_Finance.Converters"
     xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
-    Title="{Binding Title}">
+    Title="{Binding Title}"
+    BackgroundColor="{StaticResource Background}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
+
             <converters:DashboardTimeRangeConverter
-            x:Key="DashboardTimeRangeConverter" />
+                x:Key="DashboardTimeRangeConverter" />
+
             <converters:TransactionAmountColorConverter
-            x:Key="TransactionAmountColorConverter" />
+                x:Key="TransactionAmountColorConverter" />
+
         </ResourceDictionary>
     </ContentPage.Resources>
 
     <ScrollView>
+
         <VerticalStackLayout
             Padding="24"
             Spacing="24">
 
-            <!-- Header -->
-            <VerticalStackLayout Spacing="4">
+            <!-- ================================================= -->
+            <!-- HEADER                                            -->
+            <!-- ================================================= -->
+
+            <VerticalStackLayout
+                Spacing="6"
+                Margin="0,8,0,4">
 
                 <Label
                     Text="Willkommen bei Yazero Finance"
                     FontSize="28"
                     FontAttributes="Bold"
-                    HorizontalTextAlignment="Center"/>
+                    TextColor="{StaticResource TextPrimary}"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="Deine Finanzen auf einen Blick"
+                    FontSize="14"
+                    TextColor="{StaticResource TextMuted}"
+                    HorizontalTextAlignment="Center" />
 
             </VerticalStackLayout>
 
-            <!-- Einnahmen und Ausgaben -->
+
+            <!-- ================================================= -->
+            <!-- FINANCIAL OVERVIEW                                -->
+            <!-- ================================================= -->
+
             <Grid
                 ColumnDefinitions="*,*,*"
-                ColumnSpacing="16">
+                ColumnSpacing="12">
 
+                <!-- Gesamtvermögen -->
 
-                <VerticalStackLayout
+                <Border
                     Grid.Column="0"
-                    Padding="20"
-                    Spacing="8">
+                    Padding="16"
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14">
 
-                    <Label
-                        Text="Gesamtvermögen"
-                        FontSize="14" />
+                    <VerticalStackLayout
+                        Spacing="8">
 
-                    <Label
-                        Text="{Binding TotalBalance, StringFormat='{}{0:N2} €'}"
-                        FontSize="22"
-                        FontAttributes="Bold" />
+                        <Label
+                            Text="Gesamtvermögen"
+                            FontSize="13"
+                            TextColor="{StaticResource TextMuted}" />
 
-                </VerticalStackLayout>
+                        <Label
+                            Text="{Binding TotalBalance, StringFormat='{}{0:N2} €'}"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource TextPrimary}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
 
                 <!-- Einnahmen -->
-                <VerticalStackLayout
+
+                <Border
                     Grid.Column="1"
                     Padding="16"
-                    Spacing="6">
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14">
 
-                    <Label
-                        Text="Einnahmen"
-                        FontSize="14" />
+                    <VerticalStackLayout
+                        Spacing="8">
 
-                    <Label
-                        Text="{Binding MonthlyIncome, StringFormat='{}{0:N2} €'}"
-                        FontSize="22"
-                        FontAttributes="Bold" />
+                        <Label
+                            Text="Einnahmen"
+                            FontSize="13"
+                            TextColor="{StaticResource TextMuted}" />
 
-                </VerticalStackLayout>
+                        <Label
+                            Text="{Binding MonthlyIncome, StringFormat='{}{0:N2} €'}"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Income}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
 
 
                 <!-- Ausgaben -->
-                <VerticalStackLayout
+
+                <Border
                     Grid.Column="2"
                     Padding="16"
-                    Spacing="6">
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14">
 
-                    <Label
-                        Text="Ausgaben"
-                        FontSize="14" />
+                    <VerticalStackLayout
+                        Spacing="8">
 
-                    <Label
-                        Text="{Binding MonthlyExpenses, StringFormat='{}{0:N2} €'}"
-                        FontSize="22"
-                        FontAttributes="Bold" />
+                        <Label
+                            Text="Ausgaben"
+                            FontSize="13"
+                            TextColor="{StaticResource TextMuted}" />
 
-                </VerticalStackLayout>
+                        <Label
+                            Text="{Binding MonthlyExpenses, StringFormat='{}{0:N2} €'}"
+                            FontSize="20"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource Expense}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
 
             </Grid>
 
-            <VerticalStackLayout Spacing="12">
-                
-                <HorizontalStackLayout
-                    Spacing="10"
-                    Margin="0,10,0,10">
 
-                    <Label
-                        Text="Transaktionsserien einbeziehen"
-                        VerticalOptions="Center" />
+            <!-- ================================================= -->
+            <!-- ACCOUNT CHART                                    -->
+            <!-- ================================================= -->
 
-                    <Switch
-                        IsToggled="{Binding ShowFutureSeries}" />
-                    </HorizontalStackLayout>
-                    <lvc:CartesianChart
-                        Series="{Binding AccountSeries}"
-                        XAxes="{Binding AccountXAxes}"
-                        YAxes="{Binding AccountYAxes}"
-                        HeightRequest="250" />
+            <VerticalStackLayout
+                Spacing="14">
+
+                <Label
+                    Text="Kontostand und Belastungen"
+                    FontSize="22"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <Border
+                    Padding="12"
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 16">
+
+                    <VerticalStackLayout
+                        Spacing="12">
+
+                        <HorizontalStackLayout
+                            Spacing="10">
+
+                            <Label
+                                Text="Transaktionsserien einbeziehen"
+                                FontSize="14"
+                                TextColor="{StaticResource TextSecondary}"
+                                VerticalOptions="Center" />
+
+                            <Switch
+                                IsToggled="{Binding ShowFutureSeries}"
+                                OnColor="{StaticResource PrimaryLight}"
+                                ThumbColor="{StaticResource Secondary}" />
+
+                        </HorizontalStackLayout>
 
 
-                <HorizontalStackLayout
-                    Spacing="10">
+                        <lvc:CartesianChart
+                            Series="{Binding AccountSeries}"
+                            XAxes="{Binding AccountXAxes}"
+                            YAxes="{Binding AccountYAxes}"
+                            HeightRequest="250" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+
+                <!-- Filter -->
+
+                <Grid
+                    ColumnDefinitions="*,*,*"
+                    ColumnSpacing="10">
+
                     <Picker
-                        Title="Zeitraum auswählen"
+                        Grid.Column="0"
+                        Title="Zeitraum"
+                        TitleColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
                         ItemsSource="{Binding TimeRanges}"
                         SelectedItem="{Binding SelectedTimeRange}"
                         ItemDisplayBinding="{Binding ., Converter={StaticResource DashboardTimeRangeConverter}}" />
+
                     <Picker
-                        Title="Konto auswählen"
+                        Grid.Column="1"
+                        Title="Konto"
+                        TitleColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
                         ItemsSource="{Binding Accounts}"
                         SelectedItem="{Binding SelectedAccount}"
                         ItemDisplayBinding="{Binding Name}" />
+
                     <Picker
-                        Title="Prognosezeitraum"
+                        Grid.Column="2"
+                        Title="Prognose"
+                        TitleColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
                         ItemsSource="{Binding FutureDayOptions}"
                         SelectedItem="{Binding FutureDays}" />
-                </HorizontalStackLayout>
+
+                </Grid>
 
             </VerticalStackLayout>
 
 
-            <VerticalStackLayout Spacing="12">
+            <!-- ================================================= -->
+            <!-- UPCOMING TRANSACTIONS                             -->
+            <!-- ================================================= -->
+
+            <VerticalStackLayout
+                Spacing="12">
 
                 <Label
                     Text="Anstehende Transaktionen"
                     FontSize="22"
                     FontAttributes="Bold"
-                    Margin="0,20,0,10" />
+                    TextColor="{StaticResource TextPrimary}"
+                    Margin="0,8,0,2" />
+
 
                 <CollectionView
                     ItemsSource="{Binding UpcomingTransactions}"
                     SelectionMode="None">
 
                     <CollectionView.EmptyView>
-                        <Label
-                            Text="Keine anstehenden Transaktionen"
-                            FontSize="16" />
+
+                        <Border
+                            Padding="20"
+                            BackgroundColor="{StaticResource CardBackground}"
+                            Stroke="{StaticResource Border}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14">
+
+                            <Label
+                                Text="Keine anstehenden Transaktionen"
+                                FontSize="15"
+                                TextColor="{StaticResource TextMuted}"
+                                HorizontalTextAlignment="Center" />
+
+                        </Border>
+
                     </CollectionView.EmptyView>
 
+
                     <CollectionView.ItemTemplate>
+
                         <DataTemplate>
 
                             <Border
-                                Padding="4"
-                                Margin="0,0,0,5"
-                                StrokeThickness="0"
-                                BackgroundColor="Black">
+                                Padding="12"
+                                Margin="0,0,0,8"
+                                BackgroundColor="{StaticResource CardBackground}"
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12">
 
                                 <Grid
-                                    Padding="0,8"
                                     ColumnDefinitions="Auto,Auto,*,Auto"
-                                    RowDefinitions="Auto,Auto">
+                                    RowDefinitions="Auto,Auto"
+                                    ColumnSpacing="8"
+                                    RowSpacing="3">
 
                                     <Label
                                         Grid.Row="0"
                                         Grid.Column="0"
                                         Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
-                                        FontSize="14"
+                                        FontSize="13"
+                                        TextColor="{StaticResource TextSecondary}"
+                                        VerticalOptions="Center" />
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Text="{Binding DaysUntilDisplay}"
+                                        FontSize="13"
+                                        TextColor="{StaticResource TextMuted}"
                                         VerticalOptions="Center" />
 
                                     <Label
@@ -177,7 +317,9 @@
                                         Grid.Column="2"
                                         Text="{Binding Title}"
                                         FontAttributes="Bold"
-                                        Margin="15,0,0,0"
+                                        FontSize="14"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        Margin="6,0,0,0"
                                         VerticalOptions="Center" />
 
                                     <Label
@@ -186,6 +328,7 @@
                                         Text="{Binding DisplayAmount}"
                                         TextColor="{Binding Type, Converter={StaticResource TransactionAmountColorConverter}}"
                                         FontAttributes="Bold"
+                                        FontSize="15"
                                         VerticalOptions="Center" />
 
                                     <Label
@@ -193,96 +336,127 @@
                                         Grid.Column="2"
                                         Text="{Binding AccountName}"
                                         FontSize="12"
-                                        Opacity="0.7"
-                                        Margin="15,2,0,0" />
-                                    
-                                    <Label
-                                        Grid.Row="0"
-                                        Grid.Column="1"
-                                        Text="{Binding DaysUntilDisplay}"
-                                        FontSize="14"
-                                        Opacity="0.7"
-                                        Margin="15,0,0,0"
-                                        VerticalOptions="Center" />
+                                        TextColor="{StaticResource TextMuted}"
+                                        Margin="6,0,0,0" />
 
                                 </Grid>
+
                             </Border>
+
                         </DataTemplate>
+
                     </CollectionView.ItemTemplate>
 
-                <!-- Letzte Aktivitäten -->
                 </CollectionView>
+
+            </VerticalStackLayout>
+
+
+            <!-- ================================================= -->
+            <!-- RECENT TRANSACTIONS                              -->
+            <!-- ================================================= -->
+
+            <VerticalStackLayout
+                Spacing="12">
 
                 <Label
                     Text="Letzte Transaktionen"
                     FontSize="22"
-                    FontAttributes="Bold" />
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource TextPrimary}" />
+
 
                 <CollectionView
                     ItemsSource="{Binding RecentTransactions}"
                     SelectionMode="None">
 
                     <CollectionView.EmptyView>
-                        <Label
-                            Text="Noch keine Transaktionen vorhanden."
-                            FontSize="16" />
+
+                        <Border
+                            Padding="20"
+                            BackgroundColor="{StaticResource CardBackground}"
+                            Stroke="{StaticResource Border}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14">
+
+                            <Label
+                                Text="Noch keine Transaktionen vorhanden."
+                                FontSize="15"
+                                TextColor="{StaticResource TextMuted}"
+                                HorizontalTextAlignment="Center" />
+
+                        </Border>
+
                     </CollectionView.EmptyView>
 
-                    
+
                     <CollectionView.ItemTemplate>
+
                         <DataTemplate>
+
                             <Border
-                                Padding="4"
-                                Margin="0,0,0,5"
-                                StrokeThickness="0"
-                                BackgroundColor="Black">
+                                Padding="12"
+                                Margin="0,0,0,8"
+                                BackgroundColor="{StaticResource CardBackground}"
+                                Stroke="{StaticResource Border}"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12">
 
                                 <Grid
-                                    Padding="0,8"
                                     ColumnDefinitions="Auto,*,Auto"
-                                    RowDefinitions="Auto,Auto">
-
+                                    RowDefinitions="Auto,Auto"
+                                    ColumnSpacing="8"
+                                    RowSpacing="3">
 
                                     <Label
                                         Grid.Row="0"
                                         Grid.Column="0"
                                         Text="{Binding Date, StringFormat='{0:dd.MM.yyyy}'}"
-                                        FontSize="14" />
-                                    
+                                        FontSize="13"
+                                        TextColor="{StaticResource TextSecondary}"
+                                        VerticalOptions="Center" />
+
                                     <Label
                                         Grid.Row="0"
                                         Grid.Column="1"
                                         Text="{Binding Title}"
-                                        Margin="15,0,0,0"
-                                        FontAttributes="Bold" />
+                                        Margin="6,0,0,0"
+                                        FontAttributes="Bold"
+                                        FontSize="14"
+                                        TextColor="{StaticResource TextPrimary}"
+                                        VerticalOptions="Center" />
 
                                     <Label
                                         Grid.Row="1"
                                         Grid.Column="1"
                                         Text="{Binding AccountName, StringFormat='{0}'}"
                                         FontSize="12"
-                                        Opacity="0.7"
-                                        Margin="15,2,0,0" />
+                                        TextColor="{StaticResource TextMuted}"
+                                        Margin="6,0,0,0" />
 
                                     <Label
                                         Grid.Row="0"
                                         Grid.Column="2"
                                         Text="{Binding DisplayAmount}"
                                         TextColor="{Binding Type, Converter={StaticResource TransactionAmountColorConverter}}"
-                                        FontSize="17"
+                                        FontSize="16"
                                         FontAttributes="Bold"
                                         VerticalOptions="Center" />
 
                                 </Grid>
 
                             </Border>
+
                         </DataTemplate>
+
                     </CollectionView.ItemTemplate>
 
                 </CollectionView>
+
             </VerticalStackLayout>
 
         </VerticalStackLayout>
+
     </ScrollView>
 
 </ContentPage>

@@ -5,111 +5,300 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:converters="clr-namespace:Yazero_Finance.Converters"
-    Title="{Binding PageTitle}">
+    Title="{Binding PageTitle}"
+    BackgroundColor="{StaticResource Background}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
+
             <converters:TransactionTypeConverter
-            x:Key="TransactionTypeConverter" />
+                x:Key="TransactionTypeConverter" />
+
         </ResourceDictionary>
     </ContentPage.Resources>
-    
+
+
     <ScrollView>
+
         <VerticalStackLayout
             Padding="24"
-            Spacing="20">
+            Spacing="16">
 
-            <VerticalStackLayout Spacing="8">
+            <!-- ================================================= -->
+            <!-- HEADER                                            -->
+            <!-- ================================================= -->
 
-                <Label
-                    Text="Titel"
-                    FontSize="16" />
-
-                <Entry
-                    Placeholder="z. B. REWE oder Gehalt"
-                    Text="{Binding Title}" />
-
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="8">
+            <VerticalStackLayout
+                Spacing="4"
+                Margin="0,8,0,8">
 
                 <Label
-                    Text="Konto"
-                    FontSize="16" />
-
-                <Picker
-                    Title="Konto auswählen"
-                    ItemsSource="{Binding Accounts}"
-                    SelectedItem="{Binding SelectedAccount}"
-                    ItemDisplayBinding="{Binding Name}" />
-
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="8">
+                    Text="{Binding PageTitle}"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource TextPrimary}" />
 
                 <Label
-                    Text="Typ"
-                    FontSize="16" />
-
-                <Picker
-                    Title="Einnahme oder Ausgabe"
-                    ItemsSource="{Binding TransactionTypes}"
-                    SelectedItem="{Binding SelectedTransactionType}"
-                    ItemDisplayBinding="{Binding ., Converter={StaticResource TransactionTypeConverter}}" />
+                    Text="Erfasse eine Einnahme oder Ausgabe"
+                    FontSize="14"
+                    TextColor="{StaticResource TextMuted}" />
 
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="8">
 
-                <Label
-                    Text="Betrag"
-                    FontSize="16" />
+            <!-- ================================================= -->
+            <!-- TITLE                                              -->
+            <!-- ================================================= -->
 
-                <Entry
-                    Placeholder="0,00"
-                    Keyboard="Numeric"
-                    Text="{Binding AmountInput, Mode=TwoWay}" />
+            <Border
+                Padding="16"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14">
 
-            </VerticalStackLayout>
+                <VerticalStackLayout Spacing="8">
 
-            <VerticalStackLayout Spacing="8">
-                <Label Text="Kategorie" FontSize="16" />
-                <Picker
-                    Title="Kategorie auswählen"
-                    ItemsSource="{Binding Categories}"
-                    SelectedItem="{Binding SelectedCategory}"
-                    ItemDisplayBinding="{Binding Name}" />
-            </VerticalStackLayout>
+                    <Label
+                        Text="Titel"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextSecondary}" />
 
-            <VerticalStackLayout Spacing="8">
+                    <Entry
+                        Placeholder="z. B. REWE oder Gehalt"
+                        PlaceholderColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
+                        Text="{Binding Title}"
+                        HeightRequest="48" />
 
-                <Label
-                    Text="Notiz (optional)"
-                    FontSize="16" />
+                </VerticalStackLayout>
 
-                <Editor
-                    Placeholder="Optionale Notiz"
-                    Text="{Binding Note}"
-                    AutoSize="TextChanges" />
+            </Border>
 
-            </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="8">
+            <!-- ================================================= -->
+            <!-- ACCOUNT                                            -->
+            <!-- ================================================= -->
 
-                <Label
-                    Text="Datum"
-                    FontSize="16" />
+            <Border
+                Padding="16"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14">
 
-                <DatePicker
-                    Date="{Binding Date}" />
+                <VerticalStackLayout Spacing="8">
 
-            </VerticalStackLayout>
+                    <Label
+                        Text="Konto"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                    <Picker
+                        Title="Konto auswählen"
+                        TitleColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
+                        ItemsSource="{Binding Accounts}"
+                        SelectedItem="{Binding SelectedAccount}"
+                        ItemDisplayBinding="{Binding Name}"
+                        HeightRequest="48" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- TYPE                                               -->
+            <!-- ================================================= -->
+
+            <Border
+                Padding="16"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Typ"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                    <Picker
+                        Title="Einnahme oder Ausgabe"
+                        TitleColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
+                        ItemsSource="{Binding TransactionTypes}"
+                        SelectedItem="{Binding SelectedTransactionType}"
+                        ItemDisplayBinding="{Binding ., Converter={StaticResource TransactionTypeConverter}}"
+                        HeightRequest="48" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- AMOUNT                                             -->
+            <!-- ================================================= -->
+
+            <Border
+                Padding="16"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Secondary}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Betrag"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                    <Entry
+                        Placeholder="0,00"
+                        PlaceholderColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
+                        Keyboard="Numeric"
+                        Text="{Binding AmountInput, Mode=TwoWay}"
+                        FontSize="18"
+                        HeightRequest="48" />
+
+                    <Label
+                        Text="Beispiel: 12,50 €"
+                        FontSize="12"
+                        TextColor="{StaticResource TextMuted}" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- CATEGORY                                           -->
+            <!-- ================================================= -->
+
+            <Border
+                Padding="16"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Kategorie"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                    <Picker
+                        Title="Kategorie auswählen"
+                        TitleColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
+                        ItemsSource="{Binding Categories}"
+                        SelectedItem="{Binding SelectedCategory}"
+                        ItemDisplayBinding="{Binding Name}"
+                        HeightRequest="48" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- NOTE                                               -->
+            <!-- ================================================= -->
+
+            <Border
+                Padding="16"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Notiz (optional)"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                    <Editor
+                        Placeholder="Optionale Notiz"
+                        PlaceholderColor="{StaticResource TextMuted}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
+                        Text="{Binding Note}"
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="100" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- DATE                                               -->
+            <!-- ================================================= -->
+
+            <Border
+                Padding="16"
+                BackgroundColor="{StaticResource CardBackground}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Datum"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource TextSecondary}" />
+
+                    <DatePicker
+                        Date="{Binding Date}"
+                        TextColor="{StaticResource TextPrimary}"
+                        BackgroundColor="{StaticResource InputBackground}"
+                        HeightRequest="48" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+
+            <!-- ================================================= -->
+            <!-- SAVE                                               -->
+            <!-- ================================================= -->
 
             <Button
                 Text="{Binding SaveButtonText}"
-                Command="{Binding SaveCommand}" />
+                Command="{Binding SaveCommand}"
+                BackgroundColor="{StaticResource Secondary}"
+                TextColor="{StaticResource TextOnSecondary}"
+                FontAttributes="Bold"
+                FontSize="15"
+                CornerRadius="12"
+                HeightRequest="50"
+                Margin="0,8,0,0" />
 
         </VerticalStackLayout>
+
     </ScrollView>
 
 </ContentPage>

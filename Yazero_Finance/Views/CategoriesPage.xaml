@@ -5,30 +5,66 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:converters="clr-namespace:Yazero_Finance.Converters"
-    Title="Kategorien">
+    Title="Kategorien"
+    BackgroundColor="{StaticResource Background}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
+
             <converters:TransactionTypeConverter
-            x:Key="TransactionTypeConverter" />
+                x:Key="TransactionTypeConverter" />
+
         </ResourceDictionary>
     </ContentPage.Resources>
-    
+
+
     <Grid
         Padding="24"
         RowDefinitions="Auto,Auto,*"
         RowSpacing="20">
 
-        <Label
+        <!-- ================================================= -->
+        <!-- HEADER                                            -->
+        <!-- ================================================= -->
+
+        <VerticalStackLayout
             Grid.Row="0"
-            Text="Kategorien"
-            FontSize="28"
-            FontAttributes="Bold" />
+            Spacing="4"
+            Margin="0,8,0,4">
+
+            <Label
+                Text="Kategorien"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="{StaticResource TextPrimary}" />
+
+            <Label
+                Text="Verwalte deine Einnahme- und Ausgabekategorien"
+                FontSize="14"
+                TextColor="{StaticResource TextMuted}" />
+
+        </VerticalStackLayout>
+
+
+        <!-- ================================================= -->
+        <!-- ADD CATEGORY                                      -->
+        <!-- ================================================= -->
 
         <Button
             Grid.Row="1"
-            Text="Kategorie hinzufügen"
-            Command="{Binding AddCategoryCommand}" />
+            Text="＋  Kategorie hinzufügen"
+            Command="{Binding AddCategoryCommand}"
+            BackgroundColor="{StaticResource Secondary}"
+            TextColor="{StaticResource TextOnSecondary}"
+            FontAttributes="Bold"
+            FontSize="15"
+            CornerRadius="12"
+            HeightRequest="48" />
+
+
+        <!-- ================================================= -->
+        <!-- CATEGORIES                                        -->
+        <!-- ================================================= -->
 
         <CollectionView
             Grid.Row="2"
@@ -36,38 +72,79 @@
             SelectionMode="None">
 
             <CollectionView.EmptyView>
-                <Label
-                    Text="Noch keine Kategorien vorhanden."
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center" />
+
+                <Border
+                    Padding="24"
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource Border}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14">
+
+                    <VerticalStackLayout
+                        Spacing="8">
+
+                        <Label
+                            Text="Noch keine Kategorien vorhanden"
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource TextPrimary}"
+                            HorizontalTextAlignment="Center" />
+
+                        <Label
+                            Text="Erstelle deine erste Kategorie, um Transaktionen zu organisieren."
+                            FontSize="14"
+                            TextColor="{StaticResource TextMuted}"
+                            HorizontalTextAlignment="Center" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
             </CollectionView.EmptyView>
 
+
             <CollectionView.ItemTemplate>
+
                 <DataTemplate>
 
                     <Border
                         Padding="16"
                         Margin="0,0,0,12"
-                        StrokeThickness="1">
+                        BackgroundColor="{StaticResource CardBackground}"
+                        Stroke="{StaticResource Border}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14">
 
                         <Grid
                             ColumnDefinitions="*,Auto,Auto"
                             RowDefinitions="Auto,Auto"
-                            ColumnSpacing="16"
+                            ColumnSpacing="10"
                             RowSpacing="4">
+
+                            <!-- Kategorie -->
 
                             <Label
                                 Grid.Row="0"
                                 Grid.Column="0"
                                 Text="{Binding Name}"
                                 FontSize="18"
-                                FontAttributes="Bold" />
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}"
+                                VerticalOptions="Center" />
+
+
+                            <!-- Typ -->
 
                             <Label
                                 Grid.Row="1"
                                 Grid.Column="0"
                                 Text="{Binding Type, Converter={StaticResource TransactionTypeConverter}}"
-                                FontSize="14" />
+                                FontSize="13"
+                                TextColor="{StaticResource TextMuted}"
+                                VerticalOptions="Center" />
+
+
+                            <!-- Bearbeiten -->
 
                             <Button
                                 Grid.Row="0"
@@ -75,7 +152,19 @@
                                 Grid.Column="1"
                                 Text="Bearbeiten"
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditCategoryCommand}"
-                                CommandParameter="{Binding}" />
+                                CommandParameter="{Binding}"
+                                BackgroundColor="{StaticResource InputBackground}"
+                                TextColor="{StaticResource TextSecondary}"
+                                BorderColor="{StaticResource BorderLight}"
+                                BorderWidth="1"
+                                FontSize="12"
+                                CornerRadius="9"
+                                Padding="12,0"
+                                HeightRequest="38"
+                                VerticalOptions="Center" />
+
+
+                            <!-- Deaktivieren -->
 
                             <Button
                                 Grid.Row="0"
@@ -83,13 +172,23 @@
                                 Grid.Column="2"
                                 Text="Deaktivieren"
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeactivateCategoryCommand}"
-                                CommandParameter="{Binding}" />
+                                CommandParameter="{Binding}"
+                                BackgroundColor="{StaticResource ExpenseBackground}"
+                                TextColor="{StaticResource Expense}"
+                                BorderColor="{StaticResource ExpenseDark}"
+                                BorderWidth="1"
+                                FontSize="12"
+                                CornerRadius="9"
+                                Padding="12,0"
+                                HeightRequest="38"
+                                VerticalOptions="Center" />
 
                         </Grid>
 
                     </Border>
 
                 </DataTemplate>
+
             </CollectionView.ItemTemplate>
 
         </CollectionView>

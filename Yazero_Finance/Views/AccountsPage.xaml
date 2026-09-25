@@ -5,66 +5,188 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:converters="clr-namespace:Yazero_Finance.Converters"
-    Title="Konten">
+    Title="Konten"
+    BackgroundColor="{StaticResource Background}">
 
     <ContentPage.Resources>
         <ResourceDictionary>
+
             <converters:AccountTypeConverter
-            x:Key="AccountTypeConverter" />
+                x:Key="AccountTypeConverter" />
+
         </ResourceDictionary>
     </ContentPage.Resources>
 
+
     <ScrollView>
+
         <VerticalStackLayout
             Padding="24"
             Spacing="20">
 
-            <Label
-                Text="Konten"
-                FontSize="28"
-                FontAttributes="Bold" />
+            <!-- ================================================= -->
+            <!-- HEADER                                            -->
+            <!-- ================================================= -->
+
+            <VerticalStackLayout
+                Spacing="4"
+                Margin="0,8,0,4">
+
+                <Label
+                    Text="Konten"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource TextPrimary}" />
+
+                <Label
+                    Text="Verwalte deine Konten und Vermögenswerte"
+                    FontSize="14"
+                    TextColor="{StaticResource TextMuted}" />
+
+            </VerticalStackLayout>
+
+
+            <!-- ================================================= -->
+            <!-- ADD ACCOUNT                                        -->
+            <!-- ================================================= -->
 
             <Button
-                Text="Konto hinzufügen"
-                Command="{Binding AddAccountCommand}" />
+                Text="＋  Konto hinzufügen"
+                Command="{Binding AddAccountCommand}"
+                BackgroundColor="{StaticResource Secondary}"
+                TextColor="{StaticResource TextOnSecondary}"
+                FontAttributes="Bold"
+                FontSize="15"
+                CornerRadius="12"
+                HeightRequest="48"
+                Padding="16,0" />
+
+
+            <!-- ================================================= -->
+            <!-- ACCOUNTS                                            -->
+            <!-- ================================================= -->
 
             <CollectionView
                 ItemsSource="{Binding Accounts}"
                 SelectionMode="Single"
                 SelectedItem="{Binding SelectedAccount}">
 
+                <CollectionView.EmptyView>
+
+                    <Border
+                        Padding="24"
+                        BackgroundColor="{StaticResource CardBackground}"
+                        Stroke="{StaticResource Border}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14">
+
+                        <VerticalStackLayout
+                            Spacing="8">
+
+                            <Label
+                                Text="Noch keine Konten vorhanden"
+                                FontSize="17"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource TextPrimary}"
+                                HorizontalTextAlignment="Center" />
+
+                            <Label
+                                Text="Füge dein erstes Konto hinzu, um deine Finanzen zu verwalten."
+                                FontSize="14"
+                                TextColor="{StaticResource TextMuted}"
+                                HorizontalTextAlignment="Center" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </CollectionView.EmptyView>
+
+
                 <CollectionView.ItemTemplate>
+
                     <DataTemplate>
+
                         <Border
-                            Padding="16"
+                            Padding="18"
                             Margin="0,0,0,12"
-                            StrokeThickness="1">
+                            BackgroundColor="{StaticResource CardBackground}"
+                            Stroke="{StaticResource Border}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14">
 
-                            <VerticalStackLayout Spacing="6">
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                RowDefinitions="Auto,Auto,Auto"
+                                RowSpacing="6">
+
+                                <!-- Konto -->
 
                                 <Label
+                                    Grid.Row="0"
+                                    Grid.Column="0"
                                     Text="{Binding Name}"
-                                    FontSize="20"
-                                    FontAttributes="Bold" />
+                                    FontSize="19"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource TextPrimary}"
+                                    VerticalOptions="Center" />
+
+
+                                <!-- Kontotyp -->
 
                                 <Label
+                                    Grid.Row="1"
+                                    Grid.Column="0"
                                     Text="{Binding Type, Converter={StaticResource AccountTypeConverter}}"
-                                    FontSize="14" />
+                                    FontSize="13"
+                                    TextColor="{StaticResource TextMuted}"
+                                    VerticalOptions="Center" />
+
+
+                                <!-- Kontostand -->
 
                                 <Label
+                                    Grid.Row="2"
+                                    Grid.Column="0"
                                     Text="{Binding Balance, StringFormat='{}{0:N2} €'}"
-                                    FontSize="20"
-                                    FontAttributes="Bold" />
+                                    FontSize="21"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource Secondary}"
+                                    Margin="0,4,0,0"
+                                    VerticalOptions="Center" />
 
-                            </VerticalStackLayout>
+
+                                <!-- Status -->
+
+                                <Border
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Padding="8,4"
+                                    BackgroundColor="{StaticResource IncomeBackground}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        Text="Aktiv"
+                                        FontSize="11"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource Income}" />
+
+                                </Border>
+
+                            </Grid>
 
                         </Border>
+
                     </DataTemplate>
+
                 </CollectionView.ItemTemplate>
 
             </CollectionView>
 
         </VerticalStackLayout>
+
     </ScrollView>
 
 </ContentPage>
