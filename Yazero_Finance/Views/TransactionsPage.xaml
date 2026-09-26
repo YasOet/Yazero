@@ -101,7 +101,7 @@
                 Title="Nach Konto filtern"
                 TitleColor="{StaticResource TextMuted}"
                 TextColor="{StaticResource TextPrimary}"
-                BackgroundColor="Transparent"
+                BackgroundColor="{StaticResource InputBackground}"
                 ItemsSource="{Binding Accounts}"
                 SelectedItem="{Binding SelectedAccount}"
                 ItemDisplayBinding="{Binding Name}" />

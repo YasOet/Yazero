@@ -46,7 +46,6 @@ public partial class TransactionsViewModel : ObservableObject
     public TransactionsViewModel(DatabaseService databaseService)
     {
         this.databaseService = databaseService;
-        SelectedAccount = AllAccountsOption;
     }
     public async Task LoadTransactionsAsync()
     {
@@ -72,6 +71,7 @@ public partial class TransactionsViewModel : ObservableObject
         {
             Accounts.Add(account);
         }
+        SelectedAccount = Accounts.FirstOrDefault();
     }
 
     public string GetAccountName(Guid accountId)

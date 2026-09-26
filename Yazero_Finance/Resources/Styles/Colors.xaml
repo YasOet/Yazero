@@ -6,126 +6,112 @@
 
     <!--
         Yazero Finance
-        Zentrale Farbpalette
+        Farbpalette: Midnight Indigo & Mint
 
-        Primärfarbe:
-        RGB(30, 86, 95) / #1E565F
-
-        Sekundärfarbe:
-        RGB(212, 207, 201) / #D4CFC9
+        Primärfarbe: Indigo
+        Hintergrund: Midnight Navy
+        Einnahmen: Mint Green
+        Ausgaben: Soft Coral
     -->
 
+    <!-- BRAND / PRIMARY -->
 
-    <!-- ========================================================= -->
-    <!-- BRAND / PRIMARY                                           -->
-    <!-- ========================================================= -->
+    <Color x:Key="Primary">#6366F1</Color>
+    <Color x:Key="PrimaryDark">#4F46E5</Color>
+    <Color x:Key="PrimaryLight">#818CF8</Color>
 
-    <Color x:Key="Primary">#1E565F</Color>
-    <Color x:Key="PrimaryDark">#17434A</Color>
-    <Color x:Key="PrimaryLight">#36717A</Color>
-
-    <Color x:Key="PrimaryText">#D4CFC9</Color>
-    <Color x:Key="PrimaryTextMuted">#B7B8B3</Color>
+    <Color x:Key="PrimaryText">#F9FAFB</Color>
+    <Color x:Key="PrimaryTextMuted">#CBD5E1</Color>
 
 
-    <!-- ========================================================= -->
-    <!-- SECONDARY                                                 -->
-    <!-- ========================================================= -->
+    <!-- SECONDARY -->
 
-    <Color x:Key="Secondary">#D4CFC9</Color>
-    <Color x:Key="SecondaryDark">#BEB8B1</Color>
-    <Color x:Key="SecondaryLight">#E6E2DD</Color>
+    <Color x:Key="Secondary">#CBD5E1</Color>
+    <Color x:Key="SecondaryDark">#94A3B8</Color>
+    <Color x:Key="SecondaryLight">#E2E8F0</Color>
 
-    <Color x:Key="SecondaryText">#1E565F</Color>
+    <Color x:Key="SecondaryText">#111827</Color>
 
 
-    <!-- ========================================================= -->
-    <!-- BACKGROUNDS                                                -->
-    <!-- ========================================================= -->
+    <!-- BACKGROUNDS -->
 
-    <Color x:Key="Background">#163F46</Color>
-    <Color x:Key="BackgroundDark">#12363C</Color>
+    <Color x:Key="Background">#111827</Color>
+    <Color x:Key="BackgroundDark">#0B1120</Color>
 
-    <Color x:Key="Surface">#1E565F</Color>
-    <Color x:Key="SurfaceLight">#285F67</Color>
-    <Color x:Key="SurfaceDark">#183F46</Color>
+    <Color x:Key="Surface">#1F2937</Color>
+    <Color x:Key="SurfaceLight">#293548</Color>
+    <Color x:Key="SurfaceDark">#172033</Color>
 
-    <Color x:Key="CardBackground">#285B62</Color>
-    <Color x:Key="CardBackgroundDark">#214E55</Color>
+    <Color x:Key="CardBackground">#1E293B</Color>
+    <Color x:Key="CardBackgroundDark">#172033</Color>
 
-    <Color x:Key="InputBackground">#153B42</Color>
+    <Color x:Key="InputBackground">#172033</Color>
 
 
-    <!-- ========================================================= -->
-    <!-- TEXT                                                       -->
-    <!-- ========================================================= -->
+    <!-- TEXT -->
 
-    <Color x:Key="TextPrimary">#F0EDE8</Color>
-    <Color x:Key="TextSecondary">#D4CFC9</Color>
-    <Color x:Key="TextMuted">#AEB6B6</Color>
-    <Color x:Key="TextDisabled">#788D90</Color>
+    <Color x:Key="TextPrimary">#F9FAFB</Color>
+    <Color x:Key="TextSecondary">#CBD5E1</Color>
+    <Color x:Key="TextMuted">#94A3B8</Color>
+    <Color x:Key="TextDisabled">#64748B</Color>
 
-    <Color x:Key="TextOnPrimary">#F0EDE8</Color>
-    <Color x:Key="TextOnSecondary">#1E565F</Color>
+    <Color x:Key="TextOnPrimary">#FFFFFF</Color>
+    <Color x:Key="TextOnSecondary">#111827</Color>
 
 
-    <!-- ========================================================= -->
-    <!-- BORDERS / DIVIDERS                                        -->
-    <!-- ========================================================= -->
+    <!-- BORDERS / DIVIDERS -->
 
-    <Color x:Key="Border">#47747A</Color>
-    <Color x:Key="BorderLight">#5A8287</Color>
-    <Color x:Key="Divider">#376970</Color>
+    <Color x:Key="Border">#334155</Color>
+    <Color x:Key="BorderLight">#475569</Color>
+    <Color x:Key="Divider">#293548</Color>
 
 
-    <!-- ========================================================= -->
-    <!-- FINANCIAL STATUS COLORS                                   -->
-    <!-- ========================================================= -->
+    <!-- FINANCIAL STATUS COLORS -->
 
     <!-- Einnahmen -->
-    <Color x:Key="Income">#83C69A</Color>
-    <Color x:Key="IncomeDark">#65A97D</Color>
-    <Color x:Key="IncomeBackground">#234F45</Color>
+
+    <Color x:Key="Income">#34D399</Color>
+    <Color x:Key="IncomeDark">#10B981</Color>
+    <Color x:Key="IncomeBackground">#123D35</Color>
 
     <!-- Ausgaben -->
-    <Color x:Key="Expense">#D88989</Color>
-    <Color x:Key="ExpenseDark">#B96D6D</Color>
-    <Color x:Key="ExpenseBackground">#553A3A</Color>
+
+    <Color x:Key="Expense">#F87171</Color>
+    <Color x:Key="ExpenseDark">#EF4444</Color>
+    <Color x:Key="ExpenseBackground">#45252D</Color>
 
     <!-- Warnungen -->
-    <Color x:Key="Warning">#D6B77A</Color>
-    <Color x:Key="WarningDark">#B99A5F</Color>
-    <Color x:Key="WarningBackground">#51452F</Color>
+
+    <Color x:Key="Warning">#FBBF24</Color>
+    <Color x:Key="WarningDark">#D97706</Color>
+    <Color x:Key="WarningBackground">#453719</Color>
 
     <!-- Informationen -->
-    <Color x:Key="Info">#83B8C0</Color>
-    <Color x:Key="InfoBackground">#244A50</Color>
+
+    <Color x:Key="Info">#38BDF8</Color>
+    <Color x:Key="InfoBackground">#15364B</Color>
 
 
-    <!-- ========================================================= -->
-    <!-- STANDARD COLORS                                           -->
-    <!-- ========================================================= -->
+    <!-- STANDARD COLORS -->
 
     <Color x:Key="White">#FFFFFF</Color>
     <Color x:Key="Black">#000000</Color>
 
-    <Color x:Key="OffBlack">#101719</Color>
+    <Color x:Key="OffBlack">#0B1120</Color>
 
-    <Color x:Key="Gray100">#F0EEEB</Color>
-    <Color x:Key="Gray200">#D9D7D3</Color>
-    <Color x:Key="Gray300">#C0BFBB</Color>
-    <Color x:Key="Gray400">#A5A6A3</Color>
-    <Color x:Key="Gray500">#858987</Color>
-    <Color x:Key="Gray600">#656C6C</Color>
-    <Color x:Key="Gray700">#4E595A</Color>
-    <Color x:Key="Gray800">#374547</Color>
-    <Color x:Key="Gray900">#26383B</Color>
-    <Color x:Key="Gray950">#18272A</Color>
+    <Color x:Key="Gray100">#F1F5F9</Color>
+    <Color x:Key="Gray200">#E2E8F0</Color>
+    <Color x:Key="Gray300">#CBD5E1</Color>
+    <Color x:Key="Gray400">#94A3B8</Color>
+    <Color x:Key="Gray500">#64748B</Color>
+    <Color x:Key="Gray600">#475569</Color>
+    <Color x:Key="Gray700">#334155</Color>
+    <Color x:Key="Gray800">#1E293B</Color>
+    <Color x:Key="Gray900">#0F172A</Color>
+    <Color x:Key="Gray950">#020617</Color>
 
 
-    <!-- ========================================================= -->
-    <!-- BRUSHES                                                    -->
-    <!-- ========================================================= -->
+    <!-- BRUSHES -->
 
     <SolidColorBrush
         x:Key="PrimaryBrush"

@@ -73,7 +73,7 @@
                         Spacing="8">
 
                         <Label
-                            Text="Gesamtvermögen"
+                            Text="Kapital"
                             FontSize="13"
                             TextColor="{StaticResource TextMuted}" />
 
@@ -215,6 +215,7 @@
                         SelectedItem="{Binding SelectedTimeRange}"
                         ItemDisplayBinding="{Binding ., Converter={StaticResource DashboardTimeRangeConverter}}" />
 
+
                     <Picker
                         Grid.Column="1"
                         Title="Konto"
@@ -261,7 +262,8 @@
                     <CollectionView.EmptyView>
 
                         <Border
-                            Padding="20"
+                            Padding="12"
+                            Margin="0,0,0,8"
                             BackgroundColor="{StaticResource CardBackground}"
                             Stroke="{StaticResource Border}"
                             StrokeThickness="1"
@@ -373,17 +375,22 @@
                     <CollectionView.EmptyView>
 
                         <Border
-                            Padding="20"
+                            Padding="12"
+                            Margin="0,0,0,8"
                             BackgroundColor="{StaticResource CardBackground}"
                             Stroke="{StaticResource Border}"
                             StrokeThickness="1"
                             StrokeShape="RoundRectangle 14">
 
-                            <Label
+                            <VerticalStackLayout
+                                Spacing="8">
+
+                                <Label
                                 Text="Noch keine Transaktionen vorhanden."
                                 FontSize="15"
                                 TextColor="{StaticResource TextMuted}"
                                 HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
 
                         </Border>
 
